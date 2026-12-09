@@ -43,7 +43,7 @@ function gate(msg){let g=document.getElementById('e4bg');if(g)g.remove();
 function logout(){call({action:'logout',token:st.token}).catch(()=>{});delete st.token;delete st.key;save();location.reload()}
 function start(){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   if(st.token&&st.key){setKey(st.key);mark(st.email||'');okRes(st);
-    call({action:'check',token:st.token}).then(r=>{if(r.ok){st.key=r.key;save()}else{delete st.token;delete st.key;st.msg=r.code==='kicked'?'Tài khoản vừa đăng nhập trên thiết bị khác (tối đa 2 thiết bị). Đăng nhập lại nhé.':r.code==='revoked'?'Tài khoản chưa được kích hoạt. Nhắn Zalo Cô Lucy nhé.':'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé.';save();location.reload()}}).catch(()=>{})}
+    call({action:'check',token:st.token}).then(r=>{if(r.ok){st.key=r.key;save()}else{delete st.token;delete st.key;st.msg=r.code==='kicked'?'Tài khoản vừa đăng nhập trên thiết bị khác (tối đa 3 thiết bị). Đăng nhập lại nhé.':r.code==='revoked'?'Tài khoản chưa được kích hoạt. Nhắn Zalo Cô Lucy nhé.':'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé.';save();location.reload()}}).catch(()=>{})}
   else{const m=st.msg;delete st.msg;save();gate(m)}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();

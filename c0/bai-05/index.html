@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<script src="../../gate/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E4B Kids Bài 5 Colours</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4B Kids · Lucina English Class">
+<meta property="og:title" content="E4B Kids · Bài 5: Colours!">
+<meta property="og:description" content="Bé học 4 màu red, blue, yellow, green và hỏi "What colour is it?" qua chant, game và bài hát cùng Cô Lucy.">
+<meta property="og:url" content="https://e4bkids.lucinaenglishclass.com/c0/bai-05/">
+<meta property="og:image" content="https://e4bkids.lucinaenglishclass.com/c0/bai-05/img/s-01.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Bé học 4 màu red, blue, yellow, green và hỏi "What colour is it?" qua chant, game và bài hát cùng Cô Lucy.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* VOICE occasion, children's classroom
+   IDEA the lesson deck itself, presented like a slide show with live speaker buttons
+   PICTURE the full 16:9 slide, as large as the screen allows
+   COLOUR deep purple surround, white ink, sun-yellow and candy pink accents from the slides
+   TYPE 'Baloo 2' for everything
+   LAYOUT laptop: slide fills the width under a slim bar, controls below; phone: same order, stacked */
+:root{color-scheme:dark;--bg:#2d1460;--ink:#fff;--deep:#2d1460;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16);--orange:#ff8a1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.4 'Baloo 2',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100%}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top h1{font-size:clamp(17px,2.4vw,24px);font-weight:600;margin:0;flex:1;letter-spacing:-.01em}
+.top .n{font-size:18px;opacity:.8;white-space:nowrap}
+.btn{font:600 18px 'Baloo 2',sans-serif;color:var(--deep);background:var(--sun);white-space:nowrap;flex:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.stagewrap{flex:1 1 0;min-height:260px;display:flex;align-items:center;justify-content:center;padding:6px max(2vw,12px);container-type:size}
+.stage{position:relative;width:min(100cqw,calc(100cqh*16/9));aspect-ratio:16/9;flex:none;border-radius:14px;overflow:hidden;touch-action:pan-x pan-y pinch-zoom;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
+.zm{position:relative;width:calc(100% * var(--z,1));aspect-ratio:16/9;container-type:inline-size;transition:opacity .17s ease}
+.zm.out{opacity:0}
+@media(prefers-reduced-motion:reduce){.zm{transition:none}}
+.stage.zoomed{overflow:auto;cursor:grab}
+.stage.zoomed.drag{cursor:grabbing}
+.zm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;user-select:none;-webkit-user-drag:none}
+.zoom{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.zb{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;font:700 24px 'Baloo 2',sans-serif;cursor:pointer}
+.zb:hover{background:rgba(255,255,255,.16)}
+.zv{font-size:16px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+body.fs .top h1,body.fs .hint{display:none}
+body.fs{height:100dvh;overflow:hidden}
+body.fs .top{padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:4px}
+body.fs .stagewrap{min-height:0}
+body.fs .player{margin-top:4px}
+body.fs .bar{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+body.fs .stagewrap{padding:0 6px}
+body.fs .stage{border-radius:8px}
+body.pseudo{position:fixed;left:0;top:0;width:var(--W,100vw);height:var(--H,100vh);overflow:hidden;min-height:0}
+body.pseudo.rot{width:var(--H,100vh);height:var(--W,100vw);transform-origin:0 0;transform:translateX(var(--W,100vw)) rotate(90deg)}
+body.pseudo .zoom{display:none}
+body.pseudo .bar{flex-wrap:nowrap}
+body.pseudo .bar .btn{flex:none;max-width:none}
+body.pseudo .dots{order:0;width:auto}
+body.pseudo .top{padding:4px 12px}
+body.pseudo .btn{min-height:34px;padding:6px 14px;font-size:17px}
+body.pseudo .player{margin:2px auto 0;padding:3px 10px 3px 3px;width:min(100% - 24px,640px)}
+body.pseudo .pb{width:34px;height:34px}
+body.pseudo .pb.sm{width:30px;height:30px}
+body.pseudo .plab{font-size:14px}
+body.pseudo .bar{padding:4px 12px 6px;gap:8px}
+body.pseudo .dot{width:26px;height:26px;font-size:14px}
+body.pseudo .stagewrap{padding:4px 8px}
+
+.hot{position:absolute;border-radius:50%;cursor:pointer;padding:0}
+.hot::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid var(--sun);opacity:0;transition:opacity .2s}
+.hot:hover::after,.hot:focus-visible::after{opacity:1}
+.hot.play::after{opacity:1;animation:pulse .9s ease-in-out infinite}
+.hot{background:#fff;border:3px solid #7c4dcc;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#7c4dcc;font:700 max(9px,1.9cqw) 'Baloo 2',sans-serif}
+.hot svg{width:62%;height:62%}
+.hot.num svg{width:46%;height:46%}
+.pop{position:absolute;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.star{position:absolute;pointer-events:none;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.star.on{transform:scale(1)}
+.ring{position:absolute;border:4.5px solid #3cb371;border-radius:30px;pointer-events:none;opacity:0;transform:scale(.6);transition:all .3s}
+.ring.on{opacity:1;transform:scale(1)}
+.ktitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--pink);color:#fff;font:700 max(13px,3.6cqw) 'Baloo 2',sans-serif;padding:.2em .9em;border-radius:999px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15);white-space:nowrap}
+.kara{position:absolute;left:29%;right:24%;top:20%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center}
+.kl{font:700 max(10px,2.6cqw)/1.15 'Baloo 2',sans-serif;color:#2d1460;opacity:.35;transition:all .35s}
+.kl.k0{font-size:max(13px,4.2cqw);opacity:1;color:#2d1460;background:#fff;padding:.25em .5em;border-radius:22px;box-shadow:0 4px 0 rgba(45,20,96,.12)}
+.kvi{font:500 max(10px,2.3cqw)/1.2 'Baloo 2',sans-serif;color:#7c4dcc;margin-top:.25em}
+.kw{display:inline-block;padding:0 .12em;border-radius:.3em;transition:background .12s,color .12s,transform .12s}
+.kw.done{color:#ff8a1f}
+.kw.now{background:#ff8a1f;color:#fff;transform:scale(1.08)}
+.kl.k2{opacity:.18}
+.kplay{font:700 max(11px,2.6cqw) 'Baloo 2',sans-serif;background:var(--orange);color:#fff;border:4px solid #fff;border-radius:999px;padding:.4em 1.1em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);margin-bottom:2%}
+.kara.on .kplay{display:none}
+.sing{position:absolute;left:32%;top:47%;width:36%;height:12.5%;border-radius:999px;background:var(--pink);border:4px solid #fff;color:#fff;font:700 clamp(13px,2.6vw,30px) 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.sing.play{animation:bob .6s ease-in-out infinite alternate}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.mic{flex:none;height:44px;border:0;border-radius:999px;padding:0 14px;background:#ff5fa2;color:#fff;font:inherit;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;position:relative;overflow:hidden;white-space:nowrap}
+.mic .lv{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--sun);transition:width .08s}
+.mic.rec{background:#e8336d}
+.mic.rec .mt::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:6px;animation:pulse .9s infinite}
+.mic.cue{animation:cue 1.4s ease-in-out infinite}
+@keyframes cue{0%,100%{box-shadow:0 0 0 0 rgba(255,95,162,.8)}60%{box-shadow:0 0 0 10px rgba(255,95,162,0)}}
+.cheer{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(0);z-index:9;pointer-events:none;text-align:center;font-weight:700;color:#fff;font-size:4.2cqw;text-shadow:0 3px 0 #2d1460,0 0 18px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cheer svg{width:14cqw;height:14cqw;display:block;margin:0 auto}
+.cheer.on{transform:translate(-50%,-50%) scale(1)}
+@media(max-width:600px){.mic{padding:0 10px;font-size:16px}.mic .mt{display:none}}
+
+@keyframes bob{to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.hot.play::after,.sing.play{animation:none}}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px max(3vw,16px) calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.dots::-webkit-scrollbar{display:none}
+.dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:600 16px 'Baloo 2';flex:none,sans-serif;cursor:pointer}
+.dot.on{background:var(--orange);color:#fff}
+#next{background:var(--orange);color:#fff}
+.player{display:flex;align-items:center;gap:10px;margin:8px auto 0;width:min(100% - 2*max(3vw,16px),760px);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px 6px 6px}
+.pb{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--sun);color:var(--deep);cursor:pointer;display:grid;place-items:center}
+.pb.sm{width:36px;height:36px;background:rgba(255,255,255,.16);color:#fff}
+.pb svg{width:20px;height:20px}
+.pb:disabled{opacity:.4;cursor:default}
+.pmid{flex:1;display:flex;flex-direction:column;gap:2px}
+.plab{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.prow{display:flex;align-items:center;gap:8px}
+.prow input{flex:1;accent-color:var(--sun);height:22px;cursor:pointer}
+.ptime{font-size:16px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hint{font-size:17px;opacity:.7;margin:6px 0 0;text-align:center;padding:0 16px 6px}
+
+@media(max-width:600px){.bar{flex-wrap:wrap;justify-content:space-between}.bar .btn{flex:1 1 40%;max-width:48%}.dots{order:3;width:100%;justify-content:flex-start}.dot{width:28px;height:28px;font-size:14px}.top .n{display:none}.btn{padding:10px 12px;font-size:17px}#fs{padding:10px 12px}.zoom{display:none}}
+/*h1fix*/@media(max-width:600px){.top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}}
+/*karafix*/.kara{left:21%;right:19%}.k0,.kvi,.kl{text-wrap:balance}
+.gbtn{position:absolute;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 max(9px,2.9cqw) 'Baloo 2',sans-serif;border:max(2px,.4cqw) solid #fff;border-radius:999px;box-shadow:0 6px 0 #b85400,0 10px 20px rgba(0,0,0,.2);animation:gbob 1.4s ease-in-out infinite;white-space:nowrap}.gbtn:hover{filter:brightness(1.08)}@keyframes gbob{50%{transform:translateY(-5px)}}
+.hwbox{position:absolute;left:18%;right:16%;top:19%;bottom:9%;background:#fff;border-radius:3cqw;box-shadow:0 .6cqw 0 rgba(45,20,96,.15);padding:2.2cqw 3cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;color:#2d1460}
+.hwbox ol{margin:0;padding-left:3.4cqw;font:600 max(11px,2.5cqw)/1.35 'Baloo 2',sans-serif;display:flex;flex-direction:column;gap:1cqw}.hwbox b{color:#e8336d}
+.hwgo{align-self:center;animation:gbob 1.4s ease-in-out infinite;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 max(11px,2.6cqw) 'Baloo 2',sans-serif;border:max(2px,.4cqw) solid #fff;border-radius:999px;padding:.35em 1.2em;box-shadow:0 .5cqw 0 #b85400;white-space:nowrap}
+</style>
+
+</head>
+<body>
+<div class="top">
+  <h1>E4B Kids · Chặng 0 · Bài 5: Colours!</h1>
+  <span class="n" id="count">1 / 14</span>
+  <div class="zoom" aria-label="Phóng to"><button class="zb" id="zOut" aria-label="Thu nhỏ">−</button><span class="zv" id="zVal">100%</span><button class="zb" id="zIn" aria-label="Phóng to">+</button></div>
+  <a class="btn" href="../../luyen-tap/" style="text-decoration:none">🎮 Luyện tập</a>
+  <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
+</div>
+<div class="stagewrap"><div class="stage" id="stage"><div class="zm" id="zm"><img id="slide" alt="Slide bài học" draggable="false"></div></div></div>
+<div class="player" id="player">
+  <button class="pb" id="pPlay" aria-label="Phát / tạm dừng" disabled><svg viewBox="0 0 24 24"><path id="pIco" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+  <div class="pmid"><div class="plab" id="pLab">Bấm vào loa trên slide để nghe</div>
+    <div class="prow"><input type="range" id="pSeek" min="0" max="1000" value="0" disabled aria-label="Tua"><span class="ptime" id="pTime">0:00 / 0:00</span></div></div>
+  <button class="pb sm" id="pRe" aria-label="Nghe lại" disabled><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+  <button class="pb sm" id="pStop" aria-label="Dừng" disabled><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+  <button class="mic" id="mic" aria-label="Ghi âm giọng con"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg><span class="mt">Con nói</span><span class="lv" id="micLv"></span></button>
+</div>
+<p class="hint">Bấm loa để nghe · Bấm 🎤 để con nói, bấm lần nữa để nghe lại giọng mình.</p>
+<div class="bar">
+  <button class="btn ghost" id="prev">← Trước</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="next">Tiếp →</button>
+</div>
+
+<script>
+{
+// hotspots: [x,y,size] in inches on a 10 x 5.625 slide, then audio file(s)
+const SPK='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#ffc93c" stroke="#d98e00" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+// speaker: [x,y,size,audio(s),label,reveal ids]
+const S=[
+ {spk:[[9.25,0.25,0.50,'s01_intro']]},
+ {spk:[[5.02,0.95,0.50,'s02_lumi'],[7.30,2.55,0.50,'s02_kai']]},
+ {spk:[[4.13,1.27,0.48,'w_red'],[8.23,1.27,0.48,'w_blue']]},
+ {spk:[[4.13,1.27,0.48,'w_yellow'],[8.23,1.27,0.48,'w_green']]},
+ {spk:[[6.10,0.85,0.50,'s05_kai'],[5.51,2.25,0.42,'s05_a1'],[9.20,2.25,0.42,'s05_a2'],[5.51,3.90,0.42,'s05_a3'],[9.20,3.90,0.42,'s05_a4']]},
+ {spk:[[2.30,1.47,0.45,'chant_1'],[2.30,2.37,0.45,'chant_2'],[2.30,3.27,0.45,'chant_3'],[2.30,4.17,0.45,'chant_4'],[8.05,0.30,0.62,'chant_full']]},
+ {spk:[[2.83,2.02,0.38,'s07_kai'],[5.76,2.02,0.38,'s07_lumi'],[9.01,2.02,0.38,'s07_bop']],say:1},
+ {spk:[[4.04,4.87,0.56,'pop_yellow','1'],[4.82,4.87,0.56,'pop_red','2'],[5.60,4.87,0.56,'pop_green','3'],[6.38,4.87,0.56,'pop_blue','4']],
+  pop:[[2.7,.95],[4.95,1.1],[7.2,.9],[3.6,2.85],[5.85,3.0],[8.05,2.8]]},
+ {spk:[[3.38,0.85,0.45,'s09_bop'],[5.37,1.93,0.42,'s09_lumi'],[7.32,1.93,0.42,'s09_kai'],[9.27,1.93,0.42,'s09_momo']],say:1},
+ {spk:[[7.17,0.90,0.50,'s10_bop'],[7.90,2.60,0.50,'s10_turn']],say:1},
+ {spk:[[9.45,1.45,0.45,'s11_1','',0],[9.45,2.78,0.45,'s11_2','',1],[9.45,4.11,0.45,'s11_3','',2]],
+  ring:[[5.43,1.23],[7.18,2.56],[5.43,3.89]],ystar:[1.43,2.76,4.09]},
+ {spk:[[9.25,0.25,0.50,'s12_outro']]}
+];
+S.forEach((d,k)=>d.img='s-'+String(k+1).padStart(2,'0'));
+S.splice(11,0,{img:'s-sing',spk:[],kara:1});
+S.splice(S.length-1,0,{img:'s-sing',spk:[],hw:1});
+const LY=[[1.85, "Red, red, red! It's red!"], [5.85, "Blue, blue, blue! It's blue!"], [10.0, "What colour is it? What colour is it?"], [14.15, "Yellow, yellow! It's yellow!"], [18.75, "Red, blue, yellow, green!"], [22.4, "Red, blue, yellow, green!"], [26.5, "What colour is it? It's green!"], [29.15, "Green, green, green! It's green!"], [33.9, "Red, red, red! It's red!"], [38.8, "What colour is it? What colour is it?"], [41.45, "Blue, blue, blue! It's blue!"], [45.45, "Red, blue, yellow, green! Yay!"], [49.8, ""]];
+const LYV=["Đỏ, đỏ, đỏ! Màu đỏ!", "Xanh, xanh, xanh! Màu xanh dương!", "Màu gì đây? Màu gì đây?", "Vàng, vàng! Màu vàng!", "Đỏ, xanh dương, vàng, xanh lá!", "Đỏ, xanh dương, vàng, xanh lá!", "Màu gì đây? Màu xanh lá!", "Xanh lá, xanh lá! Màu xanh lá!", "Đỏ, đỏ, đỏ! Màu đỏ!", "Màu gì đây? Màu gì đây?", "Xanh, xanh, xanh! Màu xanh dương!", "Đỏ, xanh dương, vàng, xanh lá! Yeah!"];
+const P=(v,d)=>v/d*100+'%';
+const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const audio=new Audio();let i=0,cur=null,queue=[];
+dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
+
+const LAB={"s01_intro": "Lumi: Hello, everyone! Let's learn colours!", "s02_lumi": "Lumi: Red and blue!", "s02_kai": "Kai: Yellow and green!", "w_red": "Red", "w_blue": "Blue", "w_yellow": "Yellow", "w_green": "Green", "s05_kai": "Kai: What colour is it?", "s05_lumi": "Lumi: It's red.", "s07_kai": "What colour is it?", "s07_lumi": "It's blue.", "s07_bop": "It's green!", "s09_bop": "Bop: What colour is it?", "s09_lumi": "Lumi: It's red.", "s09_kai": "Kai: It's yellow.", "s09_momo": "Momo: It's green.", "s10_bop": "Bop: What colour is it?", "s10_turn": "Bop: Your turn!", "song": "Bài hát: What Colour Is It?", "chant_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "pop_yellow": "Loa 1", "pop_red": "Loa 2", "pop_green": "Loa 3", "pop_blue": "Loa 4", "chant_1": "Chant: Red, red, red!", "chant_2": "Chant: Blue, blue, blue!", "chant_3": "Chant: What colour is it?", "chant_4": "Chant: Yellow and green!", "s05_a1": "Lumi: It's red.", "s05_a2": "Lumi: It's blue.", "s05_a3": "Lumi: It's yellow.", "s05_a4": "Lumi: It's green."};
+const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
+const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
+let last=null,seeking=false;
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function ui(){const on=!!audio.src&&last;[pPlay,pSeek,pRe,pStop].forEach(b=>b.disabled=!on);pIco.setAttribute('d',audio.paused?PLAY:PAUSE);
+  if(!seeking)pSeek.value=audio.duration?audio.currentTime/audio.duration*1000:0;pTime.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)}
+['play','pause','timeupdate','loadedmetadata','ended','emptied'].forEach(e=>audio.addEventListener(e,ui));
+function stop(){audio.pause();queue=[];if(cur)cur.classList.remove('play');cur=null;try{audio.currentTime=0}catch(e){}ui()}
+function playList(list,el){audio.pause();queue=[];if(cur)cur.classList.remove('play');queue=list.slice();cur=el;last={list:list.slice(),el};el.classList.add('play');next1()}
+function next1(){const f=queue.shift();if(!f){if(cur)cur.classList.remove('play');cur=null;ui();return}pLab.textContent=f.startsWith('blob:')?'🎤 Giọng của con':(LAB[f]||f);if(f.startsWith('blob:')){audio.src=f;audio.play().catch(()=>{})}else E4B.url(`a/${f}.mp3`).then(u=>{if(queue.length||cur){audio.src=u;audio.play().catch(()=>{})}}).catch(()=>{})}
+audio.addEventListener('ended',next1);
+// ---- 🎤 Con nói: record, loudness meter, play back, star when loud enough
+const mic=$('mic'),micLv=$('micLv'),micT=mic.querySelector('.mt');let rec=null,mStream=null,mCtx=null,mPeak=0,mTimer=0,mRaf=0,recUrl=null;
+function cheer(){const c=document.createElement('div');c.className='cheer';c.innerHTML=STAR+'Giỏi quá!';zm.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));
+  E4B.url('a/sfx_pop.mp3').then(u=>{const p=new Audio(u);p.play().catch(()=>{})}).catch(()=>{});setTimeout(()=>c.remove(),1600)}
+function micStop(){if(rec&&rec.state==='recording')rec.stop()}
+mic.onclick=async()=>{if(rec&&rec.state==='recording'){micStop();return}
+  stop();
+  try{mStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){pLab.textContent='Chưa bật được micro. Cô/ba mẹ cho phép dùng micro rồi bấm lại nhé.';return}
+  mCtx=mCtx||new (window.AudioContext||window.webkitAudioContext)();if(mCtx.state==='suspended')mCtx.resume();
+  const an=mCtx.createAnalyser();an.fftSize=1024;mCtx.createMediaStreamSource(mStream).connect(an);const buf=new Float32Array(an.fftSize);mPeak=0;
+  const chunks=[];rec=new MediaRecorder(mStream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{cancelAnimationFrame(mRaf);clearTimeout(mTimer);mStream.getTracks().forEach(t=>t.stop());mic.classList.remove('rec');micT.textContent='Con nói';micLv.style.width='0';
+    if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));
+    if(mPeak>0.12)cheer();playList([recUrl],mic)};
+  rec.start();mic.classList.add('rec');micT.textContent='Đang nghe… bấm để dừng';pLab.textContent='🎤 Con nói to và rõ nhé!';
+  (function meter(){an.getFloatTimeDomainData(buf);let r=0;for(const v of buf)r+=v*v;r=Math.sqrt(r/buf.length);mPeak=Math.max(mPeak,r);micLv.style.width=Math.min(100,r*500)+'%';mRaf=requestAnimationFrame(meter)})();
+  mTimer=setTimeout(micStop,8000)};
+if(!(navigator.mediaDevices&&window.MediaRecorder))mic.style.display='none';
+
+pPlay.onclick=()=>{if(!last)return;if(audio.paused){if(audio.ended||!cur){playList(last.list,last.el)}else audio.play().catch(()=>{})}else audio.pause()};
+pRe.onclick=()=>{if(last)playList(last.list,last.el)};
+pStop.onclick=stop;
+pSeek.oninput=()=>{seeking=true;if(audio.duration)pTime.textContent=fmt(pSeek.value/1000*audio.duration)+' / '+fmt(audio.duration)};
+pSeek.onchange=()=>{if(audio.duration)audio.currentTime=pSeek.value/1000*audio.duration;seeking=false;ui()};
+const SYL=w=>Math.max(1,(w.toLowerCase().replace(/[^a-z]/g,'').match(/[aeiouy]+/g)||[1]).length-(/[^aeiou]e$/i.test(w.replace(/[^a-z]/gi,''))&&w.length>3?1:0));
+let kLine=-2;
+function kara(t){const k=stage.querySelector('.kara');if(!k)return;
+  let j=-1;for(let n=0;n<LY.length-1;n++)if(t>=LY[n][0]-0.15)j=n;
+  k.classList.toggle('on',!!(last&&last.list[0]==='song'&&audio.currentTime>0.05));
+  const L=n=>n>=0&&n<LY.length?LY[n][1]:'';
+  const kv=k.querySelector('#klv'),a=k.querySelector('#kl0'),b=k.querySelector('#kl1'),c=k.querySelector('#kl2');
+  const cj=Math.max(j,0);
+  if(kLine!==cj){kLine=cj;a.innerHTML=L(cj).split(' ').filter(Boolean).map(w=>`<span class="kw">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ');b.textContent=L(cj+1);c.textContent=L(cj+2);kv.textContent=LYV[cj]||''}
+  const ws=[...a.querySelectorAll('.kw')];if(!ws.length)return;
+  if(j<0){ws.forEach(w=>w.className='kw');return}
+  const syl=ws.map(w=>SYL(w.textContent)),tot=syl.reduce((x,y)=>x+y,0);
+  const dur=(LY[j+1][0]-LY[j][0])*0.82,pos=(t-LY[j][0])/dur*tot;
+  let acc=0;ws.forEach((w,n)=>{const st=acc;acc+=syl[n];w.className='kw'+(pos>=acc?' done':pos>=st?' now':'')});
+}
+(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
+function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);zm.appendChild(el);return el}
+const IMGC={};
+function pre(name){if(!IMGC[name]){IMGC[name]=E4B.url(`img/${name}.jpg`).then(u=>{const im=new Image();im.src=u;return im.decode?im.decode():0}).catch(()=>{})}return IMGC[name]}
+let busy=0,want=null,ti=0;
+async function show(k){k=Math.max(0,Math.min(S.length-1,k));ti=k;if(busy){want=k;return}
+  if(k===i&&zm.dataset.ready){return}
+  busy=1;stop();const ready=pre(S[k].img);
+  if(zm.dataset.ready){zm.classList.add('out');await new Promise(r=>setTimeout(r,170))}
+  await ready;render(k);zm.dataset.ready=1;
+  requestAnimationFrame(()=>zm.classList.remove('out'));
+  [k+1,k-1].forEach(n=>{if(S[n])pre(S[n].img)});
+  busy=0;if(want!==null&&want!==i){const w=want;want=null;show(w)}else want=null}
+function render(k){
+  if(typeof setZ==='function'&&Z>1)setZ(1);stop();last=null;audio.removeAttribute('src');pLab.textContent='Bấm vào loa trên slide để nghe';ui();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
+  E4B.url(`img/${d.img}.jpg`).then(u=>{if(S[i]===d)img.src=u}).catch(()=>{});
+  stage.querySelectorAll('.hot,.sing,.pop,.star,.ring,.kara,.ktitle,.gbtn,.hwbox').forEach(e=>e.remove());
+  const rings=(d.ring||[]).map(([x,y])=>place(Object.assign(document.createElement('div'),{className:'ring'}),x,y,1.74,.94));
+  const stars=(d.ystar||[]).map(y=>{const e=place(Object.assign(document.createElement('div'),{className:'star'}),8.85,y,.55,.55);e.innerHTML=STAR;return e});
+  (d.pop||[]).forEach(([x,y])=>{const b=place(Object.assign(document.createElement('button'),{className:'pop'}),x,y,1.75,1.75);b.setAttribute('aria-label','Bong bóng');
+    const st=place(Object.assign(document.createElement('div'),{className:'star'}),x+.42,y+.42,.9,.9);st.innerHTML=STAR;
+    b.onclick=()=>{st.classList.toggle('on');if(st.classList.contains('on')){E4B.url('a/sfx_pop.mp3').then(u=>{const p=new Audio(u);p.play().catch(()=>{})}).catch(()=>{})}}});
+  d.spk.forEach(([x,y,s,f,lab,rv])=>{const b=place(Object.assign(document.createElement('button'),{className:'hot'+(lab?' num':'')}),x,y,s,s);
+    b.setAttribute('aria-label','Nghe');b.innerHTML=SPK+(lab||'');
+    b.onclick=()=>{if(cur===b){stop();return}playList(f.split(','),b);if(rv!=null){setTimeout(()=>{rings[rv].classList.add('on');stars[rv].classList.add('on')},2200)}}});
+  if(d.hw){const N=+((location.pathname.match(/bai-(\d+)/)||[])[1]||1);const t=document.createElement('div');t.className='ktitle';t.textContent='📝 Bài tập về nhà';zm.appendChild(t);
+    const h=document.createElement('div');h.className='hwbox';h.innerHTML=`<ol><li>🎥 <b>Quay video</b> con nói theo hoặc hát bài của Bài ${N} → <b>nộp vào nhóm lớp</b></li><li>✍️ <b>Chép từ mới</b> vào vở (mỗi từ 3 lần) → chụp ảnh <b>nộp vào nhóm lớp</b></li><li>🎮 <b>Chơi đủ 5 game</b> của Bài ${N} để được ⭐⭐⭐</li></ol><a class="hwgo" href="../../luyen-tap/#bai-${N}">🎮 Chơi game luyện tập Bài ${N}</a>`;zm.appendChild(h)}
+  if(d.kara){const t=document.createElement('div');t.className='ktitle';t.textContent='🎵 Sing along!';zm.appendChild(t);
+    const k=document.createElement('div');k.className='kara';
+    k.innerHTML='<button class="kplay" id="kplay">▶ Bắt đầu hát</button><div class="kl k0"><div id="kl0"></div><div class="kvi" id="klv"></div></div><div class="kl k1" id="kl1"></div><div class="kl k2" id="kl2"></div>';
+    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song'],b)};kara(0)}
+  if(typeof micStop==='function')micStop();mic.classList.toggle('cue',!!d.say);
+  dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
+  count.textContent=`${i+1} / ${S.length}`;
+}
+document.getElementById('prev').onclick=()=>show(ti-1);
+document.getElementById('next').onclick=()=>show(ti+1);
+dots.onclick=e=>{const k=e.target.dataset.k;if(k!=null)show(+k)};
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();pPlay.click()}if(e.key==='ArrowRight')show(ti+1);if(e.key==='ArrowLeft')show(ti-1)});
+const zm=document.getElementById('zm'),fsB=document.getElementById('fs');
+let Z=1;function setZ(z){const sx=(stage.scrollLeft+stage.clientWidth/2)/(stage.scrollWidth||1),sy=(stage.scrollTop+stage.clientHeight/2)/(stage.scrollHeight||1);
+  Z=Math.max(1,Math.min(3,Math.round(z*4)/4));zm.style.setProperty('--z',Z);stage.classList.toggle('zoomed',Z>1);document.getElementById('zVal').textContent=Math.round(Z*100)+'%';
+  requestAnimationFrame(()=>{stage.scrollLeft=sx*stage.scrollWidth-stage.clientWidth/2;stage.scrollTop=sy*stage.scrollHeight-stage.clientHeight/2})}
+document.getElementById('zIn').onclick=()=>setZ(Z+.5);document.getElementById('zOut').onclick=()=>setZ(Z-.5);
+document.getElementById('zVal').ondblclick=()=>setZ(1);
+stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(Z-e.deltaY*0.01)}},{passive:false});
+let dg=null;stage.addEventListener('pointerdown',e=>{if(Z>1&&e.pointerType==='mouse'){dg={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop,m:0}}});
+window.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>4){dg.m=1;stage.classList.add('drag')}stage.scrollLeft=dg.l-dx;stage.scrollTop=dg.t-dy});
+window.addEventListener('pointerup',()=>{if(dg&&dg.m){const c=e=>{e.stopPropagation();e.preventDefault()};stage.addEventListener('click',c,{capture:true,once:true});setTimeout(()=>stage.removeEventListener('click',c,{capture:true}),50)}dg=null;stage.classList.remove('drag')});
+const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches,canFS=!touch&&!!(root.requestFullscreen||root.webkitRequestFullscreen);
+let pseudo=false;
+function dims(){root.style.setProperty('--W',innerWidth+'px');root.style.setProperty('--H',innerHeight+'px');document.body.classList.toggle('rot',pseudo&&innerHeight>innerWidth)}
+addEventListener('resize',dims);addEventListener('orientationchange',()=>setTimeout(dims,300));dims();
+function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||pseudo}
+function fsUI(){const on=isFS();document.body.classList.toggle('fs',on);document.body.classList.toggle('pseudo',pseudo);dims();fsB.textContent=on?'✕ Thoát':'⛶ Toàn màn hình'}
+function togglePseudo(){pseudo=!pseudo;fsUI();scrollTo(0,0)}
+fsB.onclick=()=>{try{if(canFS){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}}else togglePseudo()}catch(e){togglePseudo()}};
+document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);
+document.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fsB.click();if(e.key==='+'||e.key==='=')setZ(Z+.5);if(e.key==='-')setZ(Z-.5);if(e.key==='0')setZ(1)});
+show(0);
+}
+</script>
+
+</body>
+</html>

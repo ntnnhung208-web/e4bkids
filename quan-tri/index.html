@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đang học · E4B</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="../gate/gate.js"></script>
+<style>
+:root{--ink:#2d1460;--mut:#6b5b8e;--line:#e6ddf7;--org:#ff7a00;--red:#d92d4a;--bg:#f6f2fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px 'Baloo 2',system-ui,sans-serif}
+#e4bwm{display:none!important}
+header{background:var(--ink);color:#fff;padding:18px max(5vw,16px)}
+header h1{margin:0;font-size:28px;line-height:1.1}header p{margin:4px 0 0;opacity:.8;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;min-width:150px}
+.st b{display:block;font-size:30px;line-height:1}.st span{color:var(--mut);font-size:14px}.st.red b{color:var(--red)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{flex:1;min-width:200px;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.bar label{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.btn{font:700 15px 'Baloo 2',sans-serif;border:0;border-radius:12px;padding:8px 14px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.u{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.u.flag{border:2px solid var(--red);background:#fff6f8}
+.uh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.uh b{font-size:18px;word-break:break-all}.uh small{color:var(--mut)}
+.warn{color:var(--red);font-weight:700;font-size:14px;margin-top:4px}
+.dv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);margin-top:8px;flex-wrap:wrap}
+.dv .ic{font-size:22px}.dv .t{flex:1;min-width:160px}.dv .t small{display:block;color:var(--mut);font-size:13px}
+.none{color:var(--mut);font-size:14px;margin-top:6px}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.note{color:var(--mut);font-size:14px;margin-top:18px;line-height:1.5}
+</style></head><body>
+<header><h1>Đang học</h1><p>Học viên đang đăng nhập bài giảng E4B Kids · tối đa 2 điện thoại/iPad + 1 máy tính mỗi tài khoản</p></header>
+<main>
+<div class="stats" id="stats"></div>
+<div class="bar"><input id="q" placeholder="Tìm Gmail học viên…"><label><input type="checkbox" id="fl"> Chỉ tài khoản đáng ngờ</label><button class="btn ghost" id="rf">↻ Tải lại</button></div>
+<div id="list"><div class="empty">Đang tải…</div></div>
+<p class="note">⚠️ <b>Đáng ngờ</b> = trong 7 ngày bị văng khỏi máy từ 3 lần trở lên, hoặc đăng nhập trên từ 5 máy khác nhau. Thường là đang chia tài khoản cho người khác.<br>Bấm "Đăng xuất máy này" để buộc máy đó đăng nhập lại. Muốn khóa hẳn, đổi trạng thái học viên trong trang quản trị E4B.</p>
+</main>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwu697Zq4oI-LUrBcHaTrXGqubMJmAOAzeArYt3AjV7AHgfNSFlOP2WXjDO2IHDS2KY1A/exec';
+let data=[];
+const tok=()=>{try{return JSON.parse(localStorage.getItem('e4bGate')||'{}').token}catch(e){return ''}};
+const call=b=>fetch(API,{method:'POST',body:JSON.stringify(Object.assign({token:tok()},b))}).then(r=>r.json());
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(iso){const t=new Date(iso).getTime();if(!t)return '';const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'vừa xong':m+' phút trước';const h=Math.round(m/60);if(h<24)return h+' giờ trước';return Math.round(h/24)+' ngày trước'}
+function draw(){
+  const q=document.getElementById('q').value.trim().toLowerCase(),fl=document.getElementById('fl').checked;
+  const act=data.filter(u=>u.active.length),bad=data.filter(u=>u.flag);
+  document.getElementById('stats').innerHTML=`<div class="st"><b>${act.length}</b><span>học viên đang đăng nhập</span></div><div class="st"><b>${act.reduce((a,u)=>a+u.active.length,0)}</b><span>thiết bị đang dùng</span></div><div class="st ${bad.length?'red':''}"><b>${bad.length}</b><span>tài khoản đáng ngờ</span></div>`;
+  const rows=data.filter(u=>(!fl||u.flag)&&(!q||u.email.includes(q)));
+  document.getElementById('list').innerHTML=rows.length?rows.map(u=>`<div class="u ${u.flag?'flag':''}"><div class="uh"><b>${esc(u.email)}</b><small>Vào học gần nhất: ${esc(ago(u.last))}</small></div>
+  ${u.flag?`<div class="warn">⚠️ Đáng ngờ: 7 ngày qua bị văng ${u.kicks7} lần · ${u.devs7} máy khác nhau</div>`:''}
+  ${u.active.length?u.active.map(d=>`<div class="dv"><span class="ic">${d.kind==='m'?'📱':'💻'}</span><div class="t">${esc(d.dev)}<small>Đăng nhập ${esc(ago(d.since))} · dùng gần nhất ${esc(ago(d.last))}</small></div><button class="btn ghost" data-row="${d.row}" data-email="${esc(u.email)}">Đăng xuất máy này</button></div>`).join(''):'<div class="none">Không còn máy nào đang đăng nhập.</div>'}</div>`).join(''):'<div class="empty">Chưa có học viên nào.</div>';
+}
+function load(){call({action:'admin'}).then(r=>{if(!r.ok){document.getElementById('list').innerHTML='<div class="empty">'+esc(r.error||'Không tải được')+' Trang này chỉ dành cho Gmail của Cô Lucy.</div>';return}data=r.list;draw()}).catch(()=>{document.getElementById('list').innerHTML='<div class="empty">Mất mạng, bấm Tải lại.</div>'})}
+document.getElementById('q').oninput=draw;document.getElementById('fl').onchange=draw;document.getElementById('rf').onclick=load;
+document.getElementById('list').onclick=e=>{const b=e.target.closest('button[data-row]');if(!b)return;b.disabled=true;b.textContent='Đang đăng xuất…';call({action:'adminKick',row:b.dataset.row,email:b.dataset.email}).then(load)};
+E4B.ready.then(load);
+</script>
+</body></html>

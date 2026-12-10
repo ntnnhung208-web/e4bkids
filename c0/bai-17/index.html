@@ -151,7 +151,7 @@ font:700 max(26px,7cqw) 'Baloo 2',sans-serif;color:#fff;box-shadow:0 6px 0 rgba(
 <body>
 <div class="top">
   <h1>E4B Kids · Chặng 0 · Bài 17: My face</h1>
-  <span class="n" id="count">1 / 13</span>
+  <span class="n" id="count">1 / 14</span>
   <div class="zoom" aria-label="Phóng to"><button class="zb" id="zOut" aria-label="Thu nhỏ">−</button><span class="zv" id="zVal">100%</span><button class="zb" id="zIn" aria-label="Phóng to">+</button></div>
   <a class="btn" href="../../luyen-tap/" style="text-decoration:none">🎮 Luyện tập</a>
   <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
@@ -195,9 +195,10 @@ const S=[
  {spk:[[9.25,0.25,0.50,'s12_outro']]}
 ];
 S.forEach((d,k)=>d.img='s-'+String(k+1).padStart(2,'0'));
+S.splice(11,0,{img:'s-sing',spk:[],kara:1});
 S.splice(S.length-1,0,{img:'s-sing',spk:[],hw:1});
-const LY=[];
-const LYV=[];
+const LY=[[0, "Are you ready? Touch your nose!"], [5.3, "Head, eyes, ears, nose and mouth!"], [9.2, "Head, eyes, ears, nose and mouth!"], [13.0, "Touch your head, touch your nose,"], [17.0, "Touch your ears, and off we go!"], [20.8, "Touch your nose, touch your nose,"], [25.0, "Ha ha ha, touch your nose!"], [28.3, "Head, eyes, ears, nose and mouth,"], [32.9, "This is my face!"], [35.9, "Two eyes, look, look, look!"], [40.9, "Two ears, listen, listen, listen!"], [44.9, "One nose, sniff, sniff, sniff!"], [46.9, "One mouth, yum, yum, yum!"], [48.9, "Touch your nose, touch your nose,"], [56.9, "Ha ha ha, touch your nose!"], [59.6, "Head, eyes, ears, nose and mouth,"], [63.4, "This is my face!"], [66.9, "This is my face! Yay!"], [74.0, ""]];
+const LYV=["Sẵn sàng chưa? Chạm vào mũi nào!", "Đầu, mắt, tai, mũi và miệng!", "Đầu, mắt, tai, mũi và miệng!", "Chạm vào đầu, chạm vào mũi,", "Chạm vào tai, bắt đầu nào!", "Chạm vào mũi, chạm vào mũi,", "Ha ha ha, chạm vào mũi!", "Đầu, mắt, tai, mũi và miệng,", "Đây là khuôn mặt của con!", "Hai mắt, nhìn, nhìn, nhìn!", "Hai tai, nghe, nghe, nghe!", "Một mũi, hít, hít, hít!", "Một miệng, măm, măm, măm!", "Chạm vào mũi, chạm vào mũi,", "Ha ha ha, chạm vào mũi!", "Đầu, mắt, tai, mũi và miệng,", "Đây là khuôn mặt của con!", "Đây là khuôn mặt của con! Yeah!"];
 const P=(v,d)=>v/d*100+'%';
 const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
 const audio=new Audio();let i=0,cur=null,queue=[];
@@ -243,7 +244,7 @@ const SYL=w=>Math.max(1,(w.toLowerCase().replace(/[^a-z]/g,'').match(/[aeiouy]+/
 let kLine=-2;
 function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   let j=-1;for(let n=0;n<LY.length-1;n++)if(t>=LY[n][0]-0.15)j=n;
-  k.classList.toggle('on',!!(last&&last.list[0]==='song_v2'&&audio.currentTime>0.05));
+  k.classList.toggle('on',!!(last&&last.list[0]==='song'&&audio.currentTime>0.05));
   const L=n=>n>=0&&n<LY.length?LY[n][1]:'';
   const kv=k.querySelector('#klv'),a=k.querySelector('#kl0'),b=k.querySelector('#kl1'),c=k.querySelector('#kl2');
   const cj=Math.max(j,0);
@@ -254,7 +255,7 @@ function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   const dur=(LY[j+1][0]-LY[j][0])*0.82,pos=(t-LY[j][0])/dur*tot;
   let acc=0;ws.forEach((w,n)=>{const st=acc;acc+=syl[n];w.className='kw'+(pos>=acc?' done':pos>=st?' now':'')});
 }
-(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song_v2'?audio.currentTime:0)}requestAnimationFrame(loop)})();
+(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);zm.appendChild(el);return el}
 const IMGC={};
 function pre(name){if(!IMGC[name]){IMGC[name]=E4B.url(`img/${name}.jpg`).then(u=>{const im=new Image();im.src=u;return im.decode?im.decode():0}).catch(()=>{})}return IMGC[name]}
@@ -285,7 +286,7 @@ function render(k){
   if(d.kara){const t=document.createElement('div');t.className='ktitle';t.textContent='🎵 Sing along!';zm.appendChild(t);
     const k=document.createElement('div');k.className='kara';
     k.innerHTML='<button class="kplay" id="kplay">▶ Bắt đầu hát</button><div class="kl k0"><div id="kl0"></div><div class="kvi" id="klv"></div></div><div class="kl k1" id="kl1"></div><div class="kl k2" id="kl2"></div>';
-    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song_v2'],b)};kara(0)}
+    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song'],b)};kara(0)}
   if(typeof micStop==='function')micStop();mic.classList.toggle('cue',!!d.say);
   dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
   count.textContent=`${i+1} / ${S.length}`;

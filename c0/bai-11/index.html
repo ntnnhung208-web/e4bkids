@@ -151,7 +151,7 @@ font:700 max(26px,7cqw) 'Baloo 2',sans-serif;color:#fff;box-shadow:0 6px 0 rgba(
 <body>
 <div class="top">
   <h1>E4B Kids · Chặng 0 · Bài 11: Big and small</h1>
-  <span class="n" id="count">1 / 13</span>
+  <span class="n" id="count">1 / 14</span>
   <div class="zoom" aria-label="Phóng to"><button class="zb" id="zOut" aria-label="Thu nhỏ">−</button><span class="zv" id="zVal">100%</span><button class="zb" id="zIn" aria-label="Phóng to">+</button></div>
   <a class="btn" href="../../luyen-tap/" style="text-decoration:none">🎮 Luyện tập</a>
   <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
@@ -195,9 +195,10 @@ const S=[
  {spk:[[9.25,0.25,0.50,'s12_outro']]}
 ];
 S.forEach((d,k)=>d.img='s-'+String(k+1).padStart(2,'0'));
+S.splice(11,0,{img:'s-sing',spk:[],kara:1});
 S.splice(S.length-1,0,{img:'s-sing',spk:[],hw:1});
-const LY=[];
-const LYV=[];
+const LY=[[1.0, "Big and small! Big and small!"], [5.5, "The elephant is big, big, big!"], [9.35, "The mouse is small, small, small!"], [13.05, "Is it big or small?"], [15.1, "Is it big or small?"], [17.6, "Big, big, big! Small, small, small!"], [22.05, "Very big, very small!"], [25.45, "Big and small, big and small,"], [29.45, "We can say them all!"], [33.6, "The whale is very big, big, big!"], [37.15, "The ant is very small, small, small!"], [40.7, "Is it big or small?"], [42.6, "Is it big or small?"], [45.25, "Big, big, big! Small, small, small!"], [49.7, "Very big, very small!"], [53.25, "Big and small, big and small,"], [57.1, "We can say them all!"], [62.6, "Big and small! Yay!"], [64.76, ""]];
+const LYV=["To và nhỏ! To và nhỏ!", "Con voi to, to, to!", "Con chuột nhỏ, nhỏ, nhỏ!", "Nó to hay nhỏ?", "Nó to hay nhỏ?", "To, to, to! Nhỏ, nhỏ, nhỏ!", "Rất to, rất nhỏ!", "To và nhỏ, to và nhỏ,", "Chúng mình nói được hết!", "Cá voi rất to, to, to!", "Con kiến rất nhỏ, nhỏ, nhỏ!", "Nó to hay nhỏ?", "Nó to hay nhỏ?", "To, to, to! Nhỏ, nhỏ, nhỏ!", "Rất to, rất nhỏ!", "To và nhỏ, to và nhỏ,", "Chúng mình nói được hết!", "To và nhỏ! Yeah!"];
 const P=(v,d)=>v/d*100+'%';
 const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
 const audio=new Audio();let i=0,cur=null,queue=[];
@@ -243,7 +244,7 @@ const SYL=w=>Math.max(1,(w.toLowerCase().replace(/[^a-z]/g,'').match(/[aeiouy]+/
 let kLine=-2;
 function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   let j=-1;for(let n=0;n<LY.length-1;n++)if(t>=LY[n][0]-0.15)j=n;
-  k.classList.toggle('on',!!(last&&last.list[0]==='song_v2'&&audio.currentTime>0.05));
+  k.classList.toggle('on',!!(last&&last.list[0]==='song'&&audio.currentTime>0.05));
   const L=n=>n>=0&&n<LY.length?LY[n][1]:'';
   const kv=k.querySelector('#klv'),a=k.querySelector('#kl0'),b=k.querySelector('#kl1'),c=k.querySelector('#kl2');
   const cj=Math.max(j,0);
@@ -254,7 +255,7 @@ function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   const dur=(LY[j+1][0]-LY[j][0])*0.82,pos=(t-LY[j][0])/dur*tot;
   let acc=0;ws.forEach((w,n)=>{const st=acc;acc+=syl[n];w.className='kw'+(pos>=acc?' done':pos>=st?' now':'')});
 }
-(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song_v2'?audio.currentTime:0)}requestAnimationFrame(loop)})();
+(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);zm.appendChild(el);return el}
 const IMGC={};
 function pre(name){if(!IMGC[name]){IMGC[name]=E4B.url(`img/${name}.jpg`).then(u=>{const im=new Image();im.src=u;return im.decode?im.decode():0}).catch(()=>{})}return IMGC[name]}
@@ -285,7 +286,7 @@ function render(k){
   if(d.kara){const t=document.createElement('div');t.className='ktitle';t.textContent='🎵 Sing along!';zm.appendChild(t);
     const k=document.createElement('div');k.className='kara';
     k.innerHTML='<button class="kplay" id="kplay">▶ Bắt đầu hát</button><div class="kl k0"><div id="kl0"></div><div class="kvi" id="klv"></div></div><div class="kl k1" id="kl1"></div><div class="kl k2" id="kl2"></div>';
-    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song_v2'],b)};kara(0)}
+    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song'],b)};kara(0)}
   if(typeof micStop==='function')micStop();mic.classList.toggle('cue',!!d.say);
   dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
   count.textContent=`${i+1} / ${S.length}`;

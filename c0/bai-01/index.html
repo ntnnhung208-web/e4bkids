@@ -163,7 +163,7 @@ const S=[
  {spk:[[4.05,1.30,.5,'w_hello'],[8.50,1.30,.5,'w_hi']]},
  {spk:[[4.05,1.30,.5,'w_goodbye'],[8.50,1.30,.5,'w_bye']]},
  {spk:[[6.70,.95,.5,'s05_kai'],[7.25,2.55,.5,'s05_lumi']]},
- {spk:[[2.50,1.47,.45,'chant_1'],[2.50,2.37,.45,'chant_2'],[2.50,3.27,.45,'chant_3'],[2.50,4.17,.45,'chant_4'],[8.05,.30,.62,'chant_full']]},
+ {spk:[[2.50,1.47,.45,'chant2_1'],[2.50,2.37,.45,'chant2_2'],[2.50,3.27,.45,'chant2_3'],[2.50,4.17,.45,'chant2_4'],[8.05,.30,.62,'chant2_full']]},
  {spk:[[2.71,1.33,.38,'s07_lumi'],[5.86,1.33,.38,'s07_kai'],[9.01,1.33,.38,'s07_bop']]},
  {spk:[[3.95,4.87,.56,'pop_hi','1'],[4.73,4.87,.56,'pop_goodbye','2'],[5.51,4.87,.56,'pop_name','3'],[6.29,4.87,.56,'pop_bye','4'],[7.07,4.87,.56,'pop_hello','5']],
   pop:[[2.7,.95],[4.95,1.1],[7.2,.9],[3.6,2.85],[5.85,3.0],[8.05,2.8]]},
@@ -183,7 +183,7 @@ const stage=document.getElementById('stage'),img=document.getElementById('slide'
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
 
-const LAB={s01_intro:'Lumi: Hello, everyone!',s02_lumi:"Lumi: Hi! I'm Lumi.",s02_kai:"Kai: Hello! I'm Kai.",w_hello:'Hello',w_hi:'Hi',w_goodbye:'Goodbye',w_bye:'Bye',s05_kai:"Kai: What's your name?",s05_lumi:"Lumi: I'm Lumi.",chant_1:'Chant: Hello, hello,',chant_2:"Chant: what's your name?",chant_3:"Chant: I'm Lumi, I'm Lumi,",chant_4:"Chant: that's my name!",chant_full:'Chant cả bài',s07_lumi:"I'm Lumi.",s07_kai:"I'm Kai.",s07_bop:"I'm Bop.",pop_hi:'Loa 1',pop_goodbye:'Loa 2',pop_name:'Loa 3',pop_bye:'Loa 4',pop_hello:'Loa 5',s09_bop:"Bop: What's your name?",s09_lumi:"Lumi: I'm Lumi.",s09_kai:"Kai: I'm Kai.",s09_momo:"Momo: I'm Momo.",s10_bop:"Bop: What's your name?",s10_turn:'Bop: Your turn!',s11_1:'Câu 1',s11_2:'Câu 2',s11_3:'Câu 3',s12_outro:'Goodbye!',song:'Bài hát: Hello, My Friend!'};
+const LAB={s01_intro:'Lumi: Hello, everyone!',s02_lumi:"Lumi: Hi! I'm Lumi.",s02_kai:"Kai: Hello! I'm Kai.",w_hello:'Hello',w_hi:'Hi',w_goodbye:'Goodbye',w_bye:'Bye',s05_kai:"Kai: What's your name?",s05_lumi:"Lumi: I'm Lumi.",chant2_1:'Chant: Hello, hello,',chant2_2:"Chant: what's your name?",chant2_3:"Chant: I'm Lumi, I'm Lumi,",chant2_4:"Chant: that's my name!",chant2_full:'Chant cả bài',s07_lumi:"I'm Lumi.",s07_kai:"I'm Kai.",s07_bop:"I'm Bop.",pop_hi:'Loa 1',pop_goodbye:'Loa 2',pop_name:'Loa 3',pop_bye:'Loa 4',pop_hello:'Loa 5',s09_bop:"Bop: What's your name?",s09_lumi:"Lumi: I'm Lumi.",s09_kai:"Kai: I'm Kai.",s09_momo:"Momo: I'm Momo.",s10_bop:"Bop: What's your name?",s10_turn:'Bop: Your turn!',s11_1:'Câu 1',s11_2:'Câu 2',s11_3:'Câu 3',s12_outro:'Goodbye!',song:'Bài hát: Hello, My Friend!'};
 const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
 const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
 let last=null,seeking=false;

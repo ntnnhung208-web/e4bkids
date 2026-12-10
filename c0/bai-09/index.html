@@ -175,7 +175,7 @@ const S=[
  {spk:[[4.13,1.27,0.48,'w_cat'],[8.23,1.27,0.48,'w_dog']]},
  {spk:[[4.13,1.27,0.48,'w_bird'],[8.23,1.27,0.48,'w_fish']]},
  {spk:[[4.96,0.85,0.50,'s05_kai'],[5.51,2.25,0.42,'s05_a1'],[9.20,2.25,0.42,'s05_a2'],[5.51,3.90,0.42,'s05_a3'],[9.20,3.90,0.42,'s05_a4']]},
- {spk:[[2.30,1.47,0.45,'chant_1'],[2.30,2.37,0.45,'chant_2'],[2.30,3.27,0.45,'chant_3'],[2.30,4.17,0.45,'chant_4'],[8.05,0.30,0.62,'chant_full']]},
+ {spk:[[2.30,1.47,0.45,'chant2_1'],[2.30,2.37,0.45,'chant2_2'],[2.30,3.27,0.45,'chant2_3'],[2.30,4.17,0.45,'chant2_4'],[8.05,0.30,0.62,'chant2_full']]},
  {spk:[[2.81,2.02,0.38,'s07_kai'],[5.86,2.02,0.38,'s07_lumi'],[9.11,2.02,0.38,'s07_bop']],say:1},
  {spk:[[4.04,4.87,0.56,'pop_fish','1'],[4.82,4.87,0.56,'pop_cat','2'],[5.60,4.87,0.56,'pop_bird','3'],[6.38,4.87,0.56,'pop_dog','4']],
   pop:[[2.7,.95],[4.95,1.1],[7.2,.9],[3.6,2.85],[5.85,3.0],[8.05,2.8]]},
@@ -195,7 +195,7 @@ const stage=document.getElementById('stage'),img=document.getElementById('slide'
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
 
-const LAB={"s01_intro": "Lumi: Hello, everyone! Look at my pets!", "s02_lumi": "Lumi: A cat and a dog!", "s02_kai": "Kai: A bird and a fish!", "s05_kai": "Kai: What's this?", "s07_kai": "What's this?", "s07_lumi": "It's a cat.", "s07_bop": "It's a fish!", "s09_bop": "Bop: What's this?", "s09_lumi": "Lumi: It's a dog.", "s09_kai": "Kai: It's a bird.", "s09_momo": "Momo: It's a fish.", "s10_bop": "Bop: What's this?", "pop_fish": "Loa 1", "pop_cat": "Loa 2", "pop_bird": "Loa 3", "pop_dog": "Loa 4", "chant_1": "Chant: Cat, dog, bird, fish!", "chant_2": "Chant: Cat, dog, bird, fish!", "chant_3": "Chant: What’s this? What’s this?", "chant_4": "Chant: It’s a cat! Meow!", "w_cat": "Cat", "w_dog": "Dog", "w_bird": "Bird", "w_fish": "Fish", "s05_a1": "Lumi: It's a cat.", "s05_a2": "Lumi: It's a dog.", "s05_a3": "Lumi: It's a bird.", "s05_a4": "Lumi: It's a fish.", "chant_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s10_turn": "Bop: Your turn!", "song": "Bài hát: My Pets"};
+const LAB={"s01_intro": "Lumi: Hello, everyone! Look at my pets!", "s02_lumi": "Lumi: A cat and a dog!", "s02_kai": "Kai: A bird and a fish!", "s05_kai": "Kai: What's this?", "s07_kai": "What's this?", "s07_lumi": "It's a cat.", "s07_bop": "It's a fish!", "s09_bop": "Bop: What's this?", "s09_lumi": "Lumi: It's a dog.", "s09_kai": "Kai: It's a bird.", "s09_momo": "Momo: It's a fish.", "s10_bop": "Bop: What's this?", "pop_fish": "Loa 1", "pop_cat": "Loa 2", "pop_bird": "Loa 3", "pop_dog": "Loa 4", "chant2_1": "Chant: Cat, dog, bird, fish!", "chant2_2": "Chant: Cat, dog, bird, fish!", "chant2_3": "Chant: What’s this? What’s this?", "chant2_4": "Chant: It’s a cat! Meow!", "w_cat": "Cat", "w_dog": "Dog", "w_bird": "Bird", "w_fish": "Fish", "s05_a1": "Lumi: It's a cat.", "s05_a2": "Lumi: It's a dog.", "s05_a3": "Lumi: It's a bird.", "s05_a4": "Lumi: It's a fish.", "chant2_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s10_turn": "Bop: Your turn!", "song": "Bài hát: My Pets"};
 const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
 const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
 let last=null,seeking=false;

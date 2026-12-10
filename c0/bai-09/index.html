@@ -142,7 +142,7 @@ body.pseudo .stagewrap{padding:4px 8px}
 <body>
 <div class="top">
   <h1>E4B Kids · Chặng 0 · Bài 9: My pets</h1>
-  <span class="n" id="count">1 / 13</span>
+  <span class="n" id="count">1 / 14</span>
   <div class="zoom" aria-label="Phóng to"><button class="zb" id="zOut" aria-label="Thu nhỏ">−</button><span class="zv" id="zVal">100%</span><button class="zb" id="zIn" aria-label="Phóng to">+</button></div>
   <a class="btn" href="../../luyen-tap/" style="text-decoration:none">🎮 Luyện tập</a>
   <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
@@ -186,15 +186,16 @@ const S=[
  {spk:[[9.25,0.25,0.50,'s12_outro']]}
 ];
 S.forEach((d,k)=>d.img='s-'+String(k+1).padStart(2,'0'));
+S.splice(11,0,{img:'s-sing',spk:[],kara:1});
 S.splice(S.length-1,0,{img:'s-sing',spk:[],hw:1});
-const LY=[];
-const LYV=[];
+const LY=[[1.0, "Cat, dog, bird, fish! My pets!"], [8.3, "What's this? What's this?"], [11.6, "It's a cat! Meow, meow!"], [14.4, "What's this? What's this?"], [17.8, "It's a dog! Woof, woof!"], [20.9, "Cat, dog, bird, fish,"], [24.3, "I love my pets!"], [27.1, "Cat, dog, bird, fish,"], [30.8, "My pets are the best!"], [33.4, "What's this? What's this?"], [36.8, "It's a bird! Tweet, tweet!"], [39.9, "What's this? What's this?"], [43.3, "It's a fish! Blub, blub!"], [46.3, "Cat, dog, bird, fish,"], [49.0, "I love my pets!"], [52.8, "Cat, dog, bird, fish,"], [55.6, "My pets are the best!"], [58.5, "I love my pets! Yay!"], [63.5, ""]];
+const LYV=["Mèo, chó, chim, cá! Thú cưng của con!", "Đây là gì? Đây là gì?", "Là con mèo! Meo, meo!", "Đây là gì? Đây là gì?", "Là con chó! Gâu, gâu!", "Mèo, chó, chim, cá,", "Con yêu thú cưng của con!", "Mèo, chó, chim, cá,", "Thú cưng của con là nhất!", "Đây là gì? Đây là gì?", "Là con chim! Chíp, chíp!", "Đây là gì? Đây là gì?", "Là con cá! Bóp, bóp!", "Mèo, chó, chim, cá,", "Con yêu thú cưng của con!", "Mèo, chó, chim, cá,", "Thú cưng của con là nhất!", "Con yêu thú cưng! Yeah!"];
 const P=(v,d)=>v/d*100+'%';
 const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
 
-const LAB={"s01_intro": "Lumi: Hello, everyone! Look at my pets!", "s02_lumi": "Lumi: A cat and a dog!", "s02_kai": "Kai: A bird and a fish!", "s05_kai": "Kai: What's this?", "s07_kai": "What's this?", "s07_lumi": "It's a cat.", "s07_bop": "It's a fish!", "s09_bop": "Bop: What's this?", "s09_lumi": "Lumi: It's a dog.", "s09_kai": "Kai: It's a bird.", "s09_momo": "Momo: It's a fish.", "s10_bop": "Bop: What's this?", "pop_fish": "Loa 1", "pop_cat": "Loa 2", "pop_bird": "Loa 3", "pop_dog": "Loa 4", "chant_1": "Chant: Cat, dog, bird, fish!", "chant_2": "Chant: Cat, dog, bird, fish!", "chant_3": "Chant: What’s this? What’s this?", "chant_4": "Chant: It’s a cat! Meow!", "w_cat": "Cat", "w_dog": "Dog", "w_bird": "Bird", "w_fish": "Fish", "s05_a1": "Lumi: It's a cat.", "s05_a2": "Lumi: It's a dog.", "s05_a3": "Lumi: It's a bird.", "s05_a4": "Lumi: It's a fish.", "chant_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s10_turn": "Bop: Your turn!"};
+const LAB={"s01_intro": "Lumi: Hello, everyone! Look at my pets!", "s02_lumi": "Lumi: A cat and a dog!", "s02_kai": "Kai: A bird and a fish!", "s05_kai": "Kai: What's this?", "s07_kai": "What's this?", "s07_lumi": "It's a cat.", "s07_bop": "It's a fish!", "s09_bop": "Bop: What's this?", "s09_lumi": "Lumi: It's a dog.", "s09_kai": "Kai: It's a bird.", "s09_momo": "Momo: It's a fish.", "s10_bop": "Bop: What's this?", "pop_fish": "Loa 1", "pop_cat": "Loa 2", "pop_bird": "Loa 3", "pop_dog": "Loa 4", "chant_1": "Chant: Cat, dog, bird, fish!", "chant_2": "Chant: Cat, dog, bird, fish!", "chant_3": "Chant: What’s this? What’s this?", "chant_4": "Chant: It’s a cat! Meow!", "w_cat": "Cat", "w_dog": "Dog", "w_bird": "Bird", "w_fish": "Fish", "s05_a1": "Lumi: It's a cat.", "s05_a2": "Lumi: It's a dog.", "s05_a3": "Lumi: It's a bird.", "s05_a4": "Lumi: It's a fish.", "chant_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s10_turn": "Bop: Your turn!", "song": "Bài hát: My Pets"};
 const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
 const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
 let last=null,seeking=false;
@@ -234,7 +235,7 @@ const SYL=w=>Math.max(1,(w.toLowerCase().replace(/[^a-z]/g,'').match(/[aeiouy]+/
 let kLine=-2;
 function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   let j=-1;for(let n=0;n<LY.length-1;n++)if(t>=LY[n][0]-0.15)j=n;
-  k.classList.toggle('on',!!(last&&last.list[0]==='song_v2'&&audio.currentTime>0.05));
+  k.classList.toggle('on',!!(last&&last.list[0]==='song'&&audio.currentTime>0.05));
   const L=n=>n>=0&&n<LY.length?LY[n][1]:'';
   const kv=k.querySelector('#klv'),a=k.querySelector('#kl0'),b=k.querySelector('#kl1'),c=k.querySelector('#kl2');
   const cj=Math.max(j,0);
@@ -245,7 +246,7 @@ function kara(t){const k=stage.querySelector('.kara');if(!k)return;
   const dur=(LY[j+1][0]-LY[j][0])*0.82,pos=(t-LY[j][0])/dur*tot;
   let acc=0;ws.forEach((w,n)=>{const st=acc;acc+=syl[n];w.className='kw'+(pos>=acc?' done':pos>=st?' now':'')});
 }
-(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song_v2'?audio.currentTime:0)}requestAnimationFrame(loop)})();
+(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);zm.appendChild(el);return el}
 const IMGC={};
 function pre(name){if(!IMGC[name]){IMGC[name]=E4B.url(`img/${name}.jpg`).then(u=>{const im=new Image();im.src=u;return im.decode?im.decode():0}).catch(()=>{})}return IMGC[name]}
@@ -275,7 +276,7 @@ function render(k){
   if(d.kara){const t=document.createElement('div');t.className='ktitle';t.textContent='🎵 Sing along!';zm.appendChild(t);
     const k=document.createElement('div');k.className='kara';
     k.innerHTML='<button class="kplay" id="kplay">▶ Bắt đầu hát</button><div class="kl k0"><div id="kl0"></div><div class="kvi" id="klv"></div></div><div class="kl k1" id="kl1"></div><div class="kl k2" id="kl2"></div>';
-    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song_v2'],b)};kara(0)}
+    zm.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song'],b)};kara(0)}
   if(typeof micStop==='function')micStop();mic.classList.toggle('cue',!!d.say);
   dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
   count.textContent=`${i+1} / ${S.length}`;

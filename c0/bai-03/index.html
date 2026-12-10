@@ -180,7 +180,7 @@ const S=[
  {spk:[[3.95,4.87,0.56,'pop_eight','1'],[4.73,4.87,0.56,'pop_six','2'],[5.51,4.87,0.56,'pop_ten','3'],[6.29,4.87,0.56,'pop_seven','4'],[7.07,4.87,0.56,'pop_nine','5']],
   pop:[[2.7,.95],[4.95,1.1],[7.2,.9],[3.6,2.85],[5.85,3.0],[8.05,2.8]]},
  {spk:[[2.65,0.85,0.45,'s09_bop'],[5.35,1.88,0.42,'s09_lumi'],[7.30,1.88,0.42,'s09_kai'],[9.25,1.88,0.42,'s09_momo']],say:1},
- {spk:[[6.25,0.90,0.50,'s10_bop'],[7.95,4.10,0.50,'s10_turn']],say:1},
+ {spk:[[6.25,0.90,0.50,'s10_bop'],[7.95,4.10,0.50,'s10_ans']],say:1},
  {spk:[[9.45,1.45,0.45,'s11_1','',0],[9.45,2.78,0.45,'s11_2','',1],[9.45,4.11,0.45,'s11_3','',2]],
   ring:[[5.43,1.23],[7.18,2.56],[5.43,3.89]],ystar:[1.43,2.76,4.09]},
  {spk:[[9.25,0.25,0.50,'s12_outro']]}
@@ -195,7 +195,7 @@ const stage=document.getElementById('stage'),img=document.getElementById('slide'
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
 
-const LAB={"s01_intro": "Lumi: Hello, everyone! Let's count to ten!", "s02_lumi": "Lumi: One, two, three, four, five!", "s02_kai": "Kai: Six, seven, eight, nine, ten!", "s05_kai": "Kai: How many?", "s05_lumi": "Lumi: Seven!", "s07_kai": "How many?", "s07_lumi": "Seven.", "s07_bop": "Ten!", "s09_bop": "Bop: How many?", "s09_lumi": "Lumi: Eight!", "s09_kai": "Kai: Six!", "s09_momo": "Momo: Nine!", "s10_bop": "Bop: How many?", "s10_turn": "Bop: Count and say!", "song": "Bài hát: How Many?", "w_six": "Six", "w_seven": "Seven", "w_eight": "Eight", "w_nine": "Nine", "w_ten": "Ten", "pop_eight": "Loa 1", "pop_six": "Loa 2", "pop_ten": "Loa 3", "pop_seven": "Loa 4", "pop_nine": "Loa 5", "chant2_1": "Chant: Six, seven, eight,", "chant2_2": "Chant: nine and ten!", "chant2_3": "Chant: How many? How many?", "chant2_4": "Chant: Ten! Ten! Ten!", "chant2_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s05_a1": "Momo: Six!", "s05_a2": "Lumi: Seven!", "s05_a3": "Lumi: Eight!", "s05_a4": "Lumi: Nine!", "s05_a5": "Lumi: Ten!"};
+const LAB={"s01_intro": "Lumi: Hello, everyone! Let's count to ten!", "s02_lumi": "Lumi: One, two, three, four, five!", "s02_kai": "Kai: Six, seven, eight, nine, ten!", "s05_kai": "Kai: How many?", "s05_lumi": "Lumi: Seven!", "s07_kai": "How many?", "s07_lumi": "Seven.", "s07_bop": "Ten!", "s09_bop": "Bop: How many?", "s09_lumi": "Lumi: Eight!", "s09_kai": "Kai: Six!", "s09_momo": "Momo: Nine!", "s10_bop": "Bop: How many?", "s10_ans": "Lumi: Ten!", "song": "Bài hát: How Many?", "w_six": "Six", "w_seven": "Seven", "w_eight": "Eight", "w_nine": "Nine", "w_ten": "Ten", "pop_eight": "Loa 1", "pop_six": "Loa 2", "pop_ten": "Loa 3", "pop_seven": "Loa 4", "pop_nine": "Loa 5", "chant2_1": "Chant: Six, seven, eight,", "chant2_2": "Chant: nine and ten!", "chant2_3": "Chant: How many? How many?", "chant2_4": "Chant: Ten! Ten! Ten!", "chant2_full": "Chant cả bài", "s11_1": "Câu 1", "s11_2": "Câu 2", "s11_3": "Câu 3", "s12_outro": "Goodbye!", "s05_a1": "Momo: Six!", "s05_a2": "Lumi: Seven!", "s05_a3": "Lumi: Eight!", "s05_a4": "Lumi: Nine!", "s05_a5": "Lumi: Ten!"};
 const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
 const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
 let last=null,seeking=false;

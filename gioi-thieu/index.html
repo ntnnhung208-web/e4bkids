@@ -71,6 +71,12 @@ nav .btn{padding:8px 18px;font-size:16px;box-shadow:0 4px 0 #c95f00}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{min-height:380px}.stage .slide{width:88%;right:6%}}
 @media(max-width:520px){.stage{min-height:330px}.mascots{height:140px}}
 
+.vid{background:linear-gradient(180deg,#fff8ef,#fff8ef);padding:30px 0 10px}
+.vbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;background:#2d1460;border-radius:34px;padding:30px;color:#fff;box-shadow:0 20px 50px rgba(45,20,96,.25)}
+.vbox h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.vbox p{color:#e5d8ff;margin:12px 0 20px}
+.vbox video{width:100%;border-radius:22px;border:5px solid #fff;background:#000;aspect-ratio:16/9}
+@media(max-width:860px){.vbox{grid-template-columns:1fr;padding:20px}}
 /* STORY */
 .story{background:#fff8ef}
 .book{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:32px;box-shadow:0 20px 50px rgba(45,20,96,.12);overflow:hidden;border:4px solid #f1e6ff}
@@ -188,7 +194,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
       <p class="lead">Mỗi bài học là một chuyến phiêu lưu cùng Lumi, Kai, robot Bop và mèo Momo: hát karaoke, vỗ tay chant, mở rương kho báu, sửa lỗi cho Bop – và <b>con được nói thật nhiều</b>, ngay từ bài đầu tiên.</p>
       <div class="cta-row">
         <a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Nhắn Cô Lucy đăng ký</a>
-        <a class="btn btn-wh" href="#bai-hoc">👀 Xem một bài học</a>
+        <a class="btn btn-wh" href="#video">▶ Xem video 50 giây</a>
       </div>
       <div class="chips"><span class="chip">🗺️ Lộ trình A0 → B2</span><span class="chip">🎵 Bài hát + chant mỗi bài</span><span class="chip">📱 Học trên điện thoại, iPad, máy tính</span></div>
     </div>
@@ -204,6 +210,15 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
   </div>
   <div class="ground"></div>
 </header>
+
+<section class="vid" id="video">
+  <div class="wrap">
+    <div class="vbox">
+      <div class="vt"><span class="kick">🎬 Xem trong 50 giây</span><h2>Một buổi học E4B Kids diễn ra thế nào?</h2><p>Mở rương kho báu, sửa lỗi cho Bop, vỗ tay chant, hát karaoke, rồi lên đảo chơi game – tất cả trên một trang web, bé tự bấm được.</p><a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Đăng ký cho con</a></div>
+      <video controls playsinline preload="metadata" poster="media/cach-hoc.jpg"><source src="media/cach-hoc.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
 
 <section class="sec story" id="chuyen">
   <div class="wrap">

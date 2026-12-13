@@ -224,6 +224,23 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 .pay .bk{background:#f7f2fd;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-size:16.5px;line-height:1.7}
 .pay .bk b{color:var(--ink)}.pay .code{display:inline-block;background:#fff;border:2px dashed var(--or);border-radius:12px;padding:2px 12px;font-weight:800;font-size:20px;letter-spacing:.5px}
 .pay .st2{font-size:15.5px;color:var(--ink2);margin-top:8px}
+/* urgency + chữ to */
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 10px 0 #e6d9ff,0 26px 50px rgba(45,20,96,.2)}50%{transform:scale(1.025);box-shadow:0 10px 0 #ffd2e8,0 0 0 8px rgba(255,138,31,.35),0 26px 60px rgba(255,95,162,.45)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes wob{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.12)}}
+.pr{animation:pulse 1.6s ease-in-out infinite}
+.pr .l .tg{animation:wob 1s ease-in-out infinite;font-size:20px;padding:8px 20px;background:#ffeb3b;color:#d4146a}
+.pr .l .amt{font-size:112px;animation:blink 1.2s ease-in-out infinite}
+.pr .l .was{font-size:26px;font-weight:700}
+.pr .l p{font-size:24px!important;line-height:1.35}
+.pr .l p s{font-size:1.2em}
+.pr .r h3{font-size:32px}.pr .r li{font-size:23px;line-height:1.35;padding:10px 0 10px 42px}.pr .r li:before{width:30px;height:30px;top:10px}
+.pr .r .btn{font-size:22px;padding:18px 30px;animation:pulse 1.2s ease-in-out infinite}
+.kick{animation:blink 1.4s ease-in-out infinite}
+.float-cta .btn{animation:pulse 1.2s ease-in-out infinite}
+.pill2 span{font-size:19px;padding:12px 20px;animation:blink 1.8s ease-in-out infinite}
+@media(max-width:860px){.pr .l .amt{font-size:84px}.pr .l p{font-size:20px!important}.pr .r li{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.pr,.pr *,.kick,.float-cta .btn,.pill2 span{animation:none!important}}
 </style>
 </head>
 <body>

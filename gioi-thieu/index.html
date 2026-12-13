@@ -257,6 +257,12 @@ footer .fi{font-size:18px;font-weight:700;line-height:1.7;padding:0 16px}
 footer .fi a{color:#ffd84a}
 footer .fa{display:inline-block;margin-top:22px;background:#fff;color:#2d1460!important;font-weight:800;border-radius:999px;padding:12px 26px;text-decoration:none}
 @media(max-width:700px){footer{padding-bottom:110px}}
+/* stat: 1 hàng 5 thẻ */
+.count{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cnt{flex:none;min-width:0;padding:16px 14px}
+.cnt b{font-size:clamp(30px,3.7vw,48px);white-space:nowrap}
+.cnt span{font-size:16px;line-height:1.35;display:block}
+@media(max-width:900px){.count{grid-template-columns:repeat(2,1fr)}.cnt:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -352,9 +358,9 @@ footer .fa{display:inline-block;margin-top:22px;background:#fff;color:#2d1460!im
       <div class="fc"><img src="img/sample7.jpg" alt="Slide hát karaoke" loading="lazy"><div class="t"><h3>🎶 Bài hát karaoke <span class="tag" style="background:var(--pk)">Hát</span></h3><p>Mỗi bài có một bài hát riêng chỉ dùng từ của bài. Chữ đang hát sáng lên màu cam, có phụ đề tiếng Việt bên dưới để con hiểu nghĩa.</p></div></div>
     </div>
     <div class="count">
-      <div class="cnt"><b>100 + 10</b><span>bài học + bài test từ A0 đến B2</span></div>
-      <div class="cnt"><b>5</b><span>level đi từ A0 đến B2, từng bước nhỏ</span></div>
-      <div class="cnt"><b>5</b><span>chứng nhận, 1 chứng nhận sau mỗi chặng</span></div>
+      <div class="cnt"><b>100+10</b><span>bài học + bài test từ A0 đến B2</span></div>
+      <div class="cnt"><b>5 levels</b><span>đi từ A0 đến B2, từng bước nhỏ</span></div>
+      <div class="cnt"><b>5</b><span>chứng nhận: 1 chứng nhận sau mỗi chặng</span></div>
       <div class="cnt"><b>25+</b><span>lượt con được nói thật trong mỗi bài</span></div>
       <div class="cnt"><b>5</b><span>trò chơi + 1 bài hát + 1 chant riêng cho mỗi bài</span></div>
     </div>

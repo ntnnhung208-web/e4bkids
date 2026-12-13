@@ -115,6 +115,46 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .lyr .l .w.now{color:#fff35c;animation:wj .42s ease-out}
 @keyframes wj{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-1.6cqw) scale(1.28) rotate(-4deg)}100%{transform:translateY(0) scale(1.08)}}
 .lyr .v{font-size:2.7cqw;line-height:1.25;color:#fff;opacity:.92;font-weight:600;text-wrap:balance;max-width:100%}
+.q3{gap:2cqw!important}.q3 .tp{flex:1!important}.ql{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;font-weight:800;font-size:3.4cqw;padding:.5cqw 0;line-height:1.2}
+/* ===== ĐIỆN THOẠI ĐỨNG: khung cao, chữ to, ảnh không bị cắt ===== */
+@media(max-aspect-ratio:4/5){
+.top{flex-wrap:wrap;gap:6px 8px;padding:8px 12px 4px}.top .t{font-size:16px}.top a,.top button{font-size:13px;padding:5px 10px}
+.dots{order:5;flex:0 0 100%;gap:7px}.dots i{width:12px;height:12px}
+.mid{align-items:stretch;padding:2px 10px 4px}
+.stage{width:100%;height:100%;aspect-ratio:auto}
+.ttl{font-size:8cqw;top:3cqw}.ttl small{font-size:4.2cqw;margin-top:1cqw}
+.spk{width:12cqw;height:12cqw;font-size:6cqw;top:3cqw;right:3cqw}
+.sc>img.pic{left:4%!important;right:auto!important;width:92%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;top:5%!important}
+.sc>img.pic.gb{top:19%!important}
+.sc>.big{font-size:18cqw!important;bottom:auto!important;top:46%}
+.sc>img.masc{max-width:44%;height:36%!important}
+.gd{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;top:20cqw;bottom:21cqw;gap:3cqw}
+.gc .gt{font-size:5cqw;padding:1.4cqw 1cqw .2cqw}.gc .gp{font-size:3.3cqw;line-height:1.25;padding:0 1.6cqw 1.6cqw}
+.gc .gn{width:8cqw;height:8cqw;font-size:5cqw}
+.gnote{font-size:3.5cqw;border-radius:4cqw;padding:1.4cqw 3cqw;bottom:3cqw}
+.tc{flex-direction:column;top:0!important;padding:21cqw 4cqw 4cqw;gap:3cqw}
+.tc .tp{flex:none;width:100%;height:50%}
+.tc .tr{flex:1;width:100%;gap:2cqw;min-height:0}
+.tc .tk{font-size:4.6cqw;padding:.8cqw 4cqw}.tc .tw{font-size:21cqw}
+.tc .tb img{height:19cqw}.tc .hear{font-size:5cqw;padding:1.6cqw 6cqw}
+.tc.q3{padding-top:21cqw;gap:2cqw}.tc.q3 .tp{height:auto;flex:1}.tc.q3 .tp img{object-position:50% 30%}
+.ql{font-size:5.4cqw;padding:.8cqw 0}
+.fg{left:5cqw;right:5cqw;top:26cqw;bottom:4cqw;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3cqw}
+.fb span{font-size:6cqw}.fa{font-size:16cqw}.score{font-size:5.4cqw;top:15cqw;left:50%;transform:translateX(-50%);padding:.4cqw 4cqw;white-space:nowrap}
+.ch3{left:5cqw;right:5cqw;top:21cqw;bottom:4cqw;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:3cqw}
+.c3 .lb{font-size:6.5cqw}
+.btn{font-size:5.4cqw;padding:2cqw 5cqw}
+#sm{left:22%!important;height:56%!important;bottom:18%}
+.start .btn{font-size:7cqw!important}
+.song .stagearea{height:42%;background:linear-gradient(180deg,#bfe3ff,#e9f6ff)}
+.song .stagearea .kb{object-fit:contain}
+.fx{font-size:12cqw}
+.ppb{font-size:4.2cqw!important;padding:1.4cqw 4cqw!important;right:3cqw;top:3cqw}
+.sbtn{font-size:6.4cqw!important;padding:2cqw 7cqw!important;top:21%}
+.lyr{height:58%;padding:2cqw 4cqw;gap:2.4cqw}
+.lyr .l .w{font-size:9.5cqw;margin:0 .9cqw}.lyr .v{font-size:5cqw}
+.burst i{font-size:10cqw}
+}
 @media(max-width:700px){.top .t{font-size:16px}.nv{padding:10px 26px;font-size:18px}.stage{border-width:5px;border-radius:20px;width:100%}}
 </style>
 </head>
@@ -162,7 +202,7 @@ const S=[
   html:`<div class="sc bgsky"><div class="ttl">Từ mới số 3<small>Nghe và nói theo cô nhé</small></div><div class="tc" style="top:8cqw"><div class="tp" data-a="bye3"><img src="${PIC.bye}" alt=""></div><div class="tr"><span class="tk" style="background:#3d8bff">tạm biệt</span><div class="tw" style="color:#3d8bff">bye-bye</div><div class="tb"><img src="${M}momo_wave.png" alt=""></div><button class="hear" style="background:#3d8bff" data-a="bye3">🔊 Nghe lại</button></div></div></div>`,
   enter:()=>{seq(['bye3']);fxBurst2(['👋','🌙','⭐'])}},
  {tip:'Chỉ vào hình, nói “I’m Lumi”, “I’m Kai” rồi chỉ vào mình nói tên con. Chỉ cần nghe thôi – không cần bắt con trả lời.',
-  html:`<div class="sc bgsky"><div class="ttl">Làm quen nhé!<small>Chỉ cần nghe thôi, không cần nói</small></div><div class="tc" style="top:8cqw;gap:2cqw"><div class="tp" data-a="me_lumi" style="flex:1"><img src="img/p_me_lumi.jpg" alt=""></div><div class="tp" data-a="me_kai" style="flex:1"><img src="img/p_me_kai.jpg" alt=""></div><div class="tp" data-a="ask_name" style="flex:1"><img src="img/p_ask.jpg" alt=""></div></div><div style="position:absolute;left:0;right:0;bottom:1.5cqw;display:flex;justify-content:space-around;font:800 3.6cqw 'Baloo 2',sans-serif"><span style="color:#8a3ffc">I'm Lumi!</span><span style="color:#ff8a1f">I'm Kai!</span><span style="color:#3d8bff">What's your name?</span></div></div>`,
+  html:`<div class="sc bgsky"><div class="ttl">Làm quen nhé!<small>Chỉ cần nghe thôi, không cần nói</small></div><div class="tc q3" style="top:8cqw"><div class="tp" data-a="me_lumi"><img src="img/p_me_lumi.jpg" alt=""><span class="ql" style="background:#8a3ffc">I'm Lumi!</span></div><div class="tp" data-a="me_kai"><img src="img/p_me_kai.jpg" alt=""><span class="ql" style="background:#ff8a1f">I'm Kai!</span></div><div class="tp" data-a="ask_name"><img src="img/p_ask.jpg" alt=""><span class="ql" style="background:#3d8bff">What's your name?</span></div></div></div>`,
   enter:()=>{seq(['ask_name','me_lumi','me_kai']);fxBurst2(['😊','👋','✨'])}},
  {tip:'Lật 2 thẻ giống nhau. Lật thẻ nào, con nghe từ đó. Con lật nhầm cũng không sao – cười và thử lại.',
   flip:1,
@@ -175,7 +215,7 @@ const S=[
   sing:1,
   html:`<div class="sc song"><div class="stagearea" id="sa"><img class="kb" src="${PIC.all}" alt=""></div><button class="btn sbtn" id="sbtn">▶ Hát nào!</button><div class="lyr" id="lyr"><div class="l" id="sl"><span class="w">Hello,</span><span class="w">my</span><span class="w">friend!</span></div><div class="v" id="sv">Bài hát của Lumi và Kai</div></div></div>`},
  {tip:'Ở nhà: sáng gặp con nói “Hello!”, đưa con đi học nói “Bye-bye!” và vẫy tay. Học lại bài này 3–4 ngày rồi mới sang bài mới.',
-  html:`<div class="sc bgsky"><div class="ttl">Bye-bye! See you! 👋<small>Hẹn gặp lại bé nhé</small></div><img class="pic" src="${PIC.all}" style="left:24%;top:22%;height:56%;width:52%"><img class="masc bob" src="${M}lumi_wave.png" style="left:3%;height:50%"><img class="masc bob" src="${M}momo_cheer.png" style="right:3%;height:44%;animation-delay:.6s"></div>${spk('outro')}`,
+  html:`<div class="sc bgsky"><div class="ttl">Bye-bye! See you! 👋<small>Hẹn gặp lại bé nhé</small></div><img class="pic gb" src="${PIC.all}" style="left:24%;top:22%;height:56%;width:52%"><img class="masc bob" src="${M}lumi_wave.png" style="left:3%;height:50%"><img class="masc bob" src="${M}momo_cheer.png" style="right:3%;height:44%;animation-delay:.6s"></div>${spk('outro')}`,
   enter:()=>seq(['outro','good'])},
 ];
 /* ---------- engine ---------- */

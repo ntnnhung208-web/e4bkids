@@ -241,6 +241,22 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 .pill2 span{font-size:19px;padding:12px 20px;animation:blink 1.8s ease-in-out infinite}
 @media(max-width:860px){.pr .l .amt{font-size:84px}.pr .l p{font-size:20px!important}.pr .r li{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.pr,.pr *,.kick,.float-cta .btn,.pill2 span{animation:none!important}}
+/* socials + footer nổi bật */
+.chn{gap:12px;margin-top:20px}
+.chn a{font-size:18px;padding:12px 22px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.chn a:hover{transform:translateY(-3px)}
+.chn a:nth-child(1){background:#e62117}.chn a:nth-child(2){background:#1877f2}.chn a:nth-child(3){background:#111}.chn a:nth-child(4){background:linear-gradient(90deg,#ff8a1f,#ff5fa2)}
+.addr{font-size:18px;font-weight:700;color:var(--ink);background:#fff4e0;border:2px dashed #ff8a1f;border-radius:18px;padding:12px 16px;line-height:1.4}
+footer{background:linear-gradient(160deg,#2d1460,#5a2aa8);color:#fff;padding:56px 0 calc(48px + env(safe-area-inset-bottom,0px));font-size:17px;text-align:center;margin-top:30px;border-radius:40px 40px 0 0}
+footer .fb{font-size:30px;font-weight:800;color:#ffd84a;margin-bottom:6px}
+footer .fs{font-size:18px;opacity:.95;margin-bottom:22px}
+footer .fl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 22px;max-width:760px;padding:0 16px}
+footer .fl a{color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+footer .fl a:nth-child(1){background:#e62117}footer .fl a:nth-child(2){background:#1877f2}footer .fl a:nth-child(3){background:#111}footer .fl a:nth-child(4){background:#0068ff}footer .fl a:nth-child(5){background:linear-gradient(90deg,#ff8a1f,#ff5fa2)}
+footer .fi{font-size:18px;font-weight:700;line-height:1.7;padding:0 16px}
+footer .fi a{color:#ffd84a}
+footer .fa{display:inline-block;margin-top:22px;background:#fff;color:#2d1460!important;font-weight:800;border-radius:999px;padding:12px 26px;text-decoration:none}
+@media(max-width:700px){footer{padding-bottom:110px}}
 </style>
 </head>
 <body>
@@ -498,7 +514,13 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 
 
 
-<footer>E4B Kids · Lucina English Class · Học tiếng Anh vui cùng Cô Lucy<br><a href="/" style="font-weight:800">Đã có tài khoản? Vào học →</a></footer>
+<footer>
+  <div class="fb">E4B Kids · Lucina English Class</div>
+  <div class="fs">Học tiếng Anh vui cùng Cô Lucy · Cho bé 3–11 tuổi</div>
+  <div class="fl"><a href="https://www.youtube.com/@lucinaenglishclass" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.facebook.com/lucinaenglishclass" target="_blank" rel="noopener">📘 Fanpage</a><a href="https://www.tiktok.com/@tienganhchonguoibanron" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Zalo 0876 807 971</a><a href="https://lucinaenglishclass.com" target="_blank" rel="noopener">🌐 Website</a></div>
+  <div class="fi">📍 68 Phúc Minh, Phú Diễn, Bắc Từ Liêm, Hà Nội<br>✉️ <a href="mailto:lucinaenglishclass@gmail.com">lucinaenglishclass@gmail.com</a></div>
+  <a class="fa" href="/">Đã có tài khoản? Vào học →</a>
+</footer>
 <div class="float-cta"><a class="btn btn-or" href="#dang-ky">📝 Đăng ký 999K</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

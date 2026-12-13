@@ -88,7 +88,7 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .btn.g{background:var(--gr);box-shadow:0 .7cqw 0 #249968}
 .start{position:absolute;inset:0;background:rgba(255,253,248,.82);display:flex;align-items:center;justify-content:center;z-index:9}
 /* song */
-.song .stagearea{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#bfe3ff,#e9f6ff 60%,#bff0c4 61%,#8fd9a0)}
+.song .stagearea{position:absolute;left:0;right:0;top:0;height:58%;overflow:hidden;background:linear-gradient(180deg,#bfe3ff,#e9f6ff 60%,#bff0c4 61%,#8fd9a0)}
 .song .cast{position:absolute;left:0;right:0;bottom:0;height:100%}
 .song .m{position:absolute;bottom:2%;transform-origin:50% 100%}
 .dn{animation:dn .5s ease-in-out infinite alternate}
@@ -100,10 +100,10 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 @keyframes cl{from{transform:scale(.94,1.04)}to{transform:scale(1.06,.96) translateY(-1cqw)}}
 .fx{position:absolute;top:8%;font-size:7cqw;opacity:0}
 .fx.on{opacity:1;animation:bob .5s infinite}
-.lyr{position:absolute;left:0;right:0;bottom:0;height:38%;background:#2d1460;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 3cqw}
-.lyr .l{font-weight:800;font-size:6.2cqw;line-height:1.1;color:#ffd23f;text-shadow:0 .4cqw 0 rgba(0,0,0,.25)}
-.lyr .v{font-size:3.2cqw;color:#e5d8ff;margin-top:1cqw;font-weight:600}
-.lyr .n{font-size:3cqw;opacity:.45;margin-top:.8cqw}
+.lyr{position:absolute;left:0;right:0;bottom:0;height:42%;background:#2d1460;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;padding:1cqw 4cqw;overflow:hidden}
+.lyr .l{font-weight:800;font-size:4.6cqw;line-height:1.15;color:#ffd23f;text-shadow:0 .3cqw 0 rgba(0,0,0,.25);text-wrap:balance;max-width:100%}
+.lyr .v{font-size:2.7cqw;line-height:1.25;color:#e5d8ff;font-weight:600;text-wrap:balance;max-width:100%}
+.lyr .n{font-size:2.3cqw;line-height:1.2;opacity:.45;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbtn{position:absolute;left:50%;top:26%;transform:translateX(-50%);z-index:5;font-size:4.6cqw;padding:1.6cqw 6cqw}
 @media(max-width:700px){.top .t{font-size:16px}.nv{padding:10px 26px;font-size:18px}.stage{border-width:5px;border-radius:20px;width:100%}}
 </style>

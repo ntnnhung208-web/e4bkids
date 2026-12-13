@@ -128,8 +128,8 @@ nav .btn{padding:8px 18px;font-size:16px;box-shadow:0 4px 0 #c95f00}
 .path:before{content:"";position:absolute;left:4%;right:4%;top:44px;height:10px;border-radius:9px;background:repeating-linear-gradient(90deg,#fff 0 18px,#d8c6ff 18px 30px)}
 .st{position:relative;text-align:center}
 .st .dot{width:88px;height:88px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;border:6px solid #fff;box-shadow:0 8px 18px rgba(45,20,96,.2)}
-.st h3{font-size:19px;font-weight:800}
-.st p{margin:2px 0 0;font-size:14.5px;color:var(--ink2)}
+.st h3{font-size:24px;font-weight:800}
+.st p{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)}
 .road .note{margin-top:30px;background:#fff;border-radius:22px;padding:18px 22px;font-weight:600;display:flex;gap:14px;align-items:center}
 @media(max-width:860px){.path{grid-template-columns:repeat(3,1fr);row-gap:28px}.path:before{display:none}}
 @media(max-width:480px){.path{grid-template-columns:repeat(2,1fr)}}
@@ -173,13 +173,56 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 .float-cta{display:none}
 @media(max-width:700px){.float-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;justify-content:center}.float-cta .btn{width:100%;justify-content:center}footer{padding-bottom:110px}}
 .reveal{opacity:1}
+.isl{margin:34px 0 0}.isl img{width:100%;border-radius:28px;box-shadow:0 10px 0 #e6d9ff,0 22px 40px rgba(45,20,96,.18);display:block}.isl figcaption{text-align:center;margin-top:18px;font-weight:700;color:var(--ink2);font-size:17px}
+.price{padding:10px 0 40px}.pr{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 10px 0 #e6d9ff,0 26px 50px rgba(45,20,96,.2)}
+.pr .l{background:linear-gradient(160deg,#ff8a1f,#ff5fa2);color:#fff;padding:40px 36px}
+.pr .l .tg{display:inline-block;background:#fff;color:var(--or);font-weight:800;border-radius:20px;padding:6px 16px;font-size:15px}
+.pr .l .amt{font-size:84px;font-weight:800;line-height:1;margin:18px 0 4px}.pr .l .amt small{font-size:34px}
+.pr .l .was{font-size:20px;opacity:.95}.pr .l .was s{opacity:.85}
+.pr .r{padding:36px 34px}.pr .r h3{font-size:24px;font-weight:800;margin-bottom:12px}.pr .r ul{list-style:none;padding:0;margin:0 0 22px}.pr .r li{padding:7px 0 7px 34px;position:relative;font-size:17.5px;font-weight:600}.pr .r li:before{content:"✓";position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:14px}
+@media(max-width:860px){.pr{grid-template-columns:1fr}.pr .l{padding:30px 24px}.pr .l .amt{font-size:68px}.pr .r{padding:28px 24px}}
+
+.trust{padding:0 0 10px;margin-top:-26px;position:relative;z-index:3}
+.tr4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tc{background:#fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 6px 0 #efe4ff,0 16px 30px rgba(45,20,96,.12)}
+.tc .n{font-size:40px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tc .t{margin-top:6px;font-weight:700;font-size:16px;color:var(--ink)}.tc .s{font-size:14px;color:var(--ink2);margin-top:2px}
+@media(max-width:860px){.tr4{grid-template-columns:repeat(2,1fr)}.trust{margin-top:-10px}}
+.reg{background:linear-gradient(180deg,#fff7ec,#ffe9f4);position:relative;overflow:hidden;padding:64px 0}
+.reg:before,.reg:after{content:"";position:absolute;border-radius:50%;z-index:0}
+.reg:before{width:380px;height:380px;background:#ffd23f33;left:-120px;top:-100px}.reg:after{width:300px;height:300px;background:#3d8bff22;right:-80px;bottom:-90px}
+.reg .wrap{position:relative;z-index:1}
+.rg{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:30px;align-items:start}
+.fm{background:#fff;border-radius:32px;padding:30px 28px;box-shadow:0 8px 0 #f3d9ff,0 24px 44px rgba(45,20,96,.16)}
+.fm h3{font-size:26px;font-weight:800;margin-bottom:4px}.fm .sub{color:var(--ink2);margin-bottom:18px;font-size:16.5px}
+.fm label{display:block;font-weight:800;font-size:15px;margin:12px 0 6px}
+.fm input,.fm select,.fm textarea{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:2.5px solid #e6d9ff;border-radius:16px;background:#fbf8ff;color:var(--ink)}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:none;border-color:var(--or);background:#fff}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm .hp{position:absolute;left:-9999px;opacity:0}
+.fm button{margin-top:18px;width:100%;border:0;cursor:pointer;font:inherit;font-size:19px;font-weight:800;padding:16px;border-radius:999px;background:var(--or);color:#fff;box-shadow:0 6px 0 #c95f00,0 12px 24px rgba(255,138,31,.35)}
+.fm button:disabled{opacity:.7;cursor:wait}
+.fm .note2{font-size:14px;color:var(--ink2);margin-top:12px;text-align:center}
+.fm .ok{display:none;text-align:center;padding:18px 6px}.fm .ok .big{font-size:56px}.fm .ok h3{margin:8px 0}
+.fm .bad{display:none;margin-top:12px;background:#fff1cc;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15.5px}
+.qr{background:#fff;border-radius:32px;padding:26px 24px;text-align:center;box-shadow:0 8px 0 #cfe3ff,0 24px 44px rgba(45,20,96,.16);position:relative}
+.qr .tag2{display:inline-block;background:var(--bl);color:#fff;font-weight:800;border-radius:20px;padding:5px 14px;font-size:14px}
+.qr img.code{width:min(240px,70%);margin:14px auto 8px;display:block;border-radius:18px;border:6px solid #f3e8ff}
+.qr h3{font-size:22px;font-weight:800}.qr p{margin:6px 0 0;color:var(--ink2);font-size:16px}
+.qr .ph{margin-top:12px;font-weight:800;font-size:20px;color:var(--ink)}
+.qr .mm{position:absolute;height:92px;right:-10px;top:-46px;filter:drop-shadow(0 6px 6px rgba(45,20,96,.25))}
+.chn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.chn a{background:#f4ecff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.addr{margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.pill2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pill2 span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #f3d9ff}
+@media(max-width:860px){.rg{grid-template-columns:1fr}.fm .two{grid-template-columns:1fr}.qr .mm{height:70px;top:-34px}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="logo" href="#top">⭐ <b>E4B Kids</b></a>
-  <div class="links"><a href="#chuyen">Câu chuyện</a><a href="#bai-hoc">Bài học</a><a href="#lo-trinh">Lộ trình</a><a href="#ba-me">Ba mẹ</a><a href="#hoi-dap">Hỏi đáp</a></div>
+  <div class="links"><a href="#chuyen">Câu chuyện</a><a href="#bai-hoc">Bài học</a><a href="#lo-trinh">Lộ trình</a><a href="#ba-me">Ba mẹ</a><a href="#gia">Giá</a><a href="#hoi-dap">Hỏi đáp</a></div>
   <a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">Đăng ký cho con</a>
 </div></nav>
 
@@ -193,8 +236,8 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
       <h1><span class="nw">Con nói tiếng Anh</span><br><span class="rb"><span style="color:var(--pk)">vui</span> <span style="color:var(--or);animation-delay:.2s">như</span> <span style="color:var(--bl);animation-delay:.4s">đi</span> <span style="color:var(--gr);animation-delay:.6s">chơi!</span></span></h1>
       <p class="lead">Mỗi bài học là một chuyến phiêu lưu cùng Lumi, Kai, robot Bop và mèo Momo: hát karaoke, vỗ tay chant, mở rương kho báu, sửa lỗi cho Bop – và <b>con được nói thật nhiều</b>, ngay từ bài đầu tiên.</p>
       <div class="cta-row">
-        <a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Nhắn Cô Lucy đăng ký</a>
-        <a class="btn btn-wh" href="#video">▶ Xem video 50 giây</a>
+        <a class="btn btn-or" href="#dang-ky">📝 Đăng ký cho con · 999K</a>
+        <a class="btn btn-wh" href="#video">▶ Xem video giới thiệu</a>
       </div>
       <div class="chips"><span class="chip">🗺️ Lộ trình A0 → B2</span><span class="chip">🎵 Bài hát + chant mỗi bài</span><span class="chip">📱 Học trên điện thoại, iPad, máy tính</span></div>
     </div>
@@ -211,10 +254,19 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
   <div class="ground"></div>
 </header>
 
+<section class="trust">
+  <div class="wrap tr4">
+    <div class="tc"><div class="n">10+</div><div class="t">năm giảng dạy</div><div class="s">tiếng Anh cho người Việt</div></div>
+    <div class="tc"><div class="n">3.000+</div><div class="t">học viên online</div><div class="s">của Cô Lucy</div></div>
+    <div class="tc"><div class="n">C1</div><div class="t">TESOL 120h</div><div class="s">Cử nhân Ngoại thương (FTU)</div></div>
+    <div class="tc"><div class="n">🤝</div><div class="t">Đối tác đào tạo</div><div class="s">PVF · Interspace Vietnam · Metawork</div></div>
+  </div>
+</section>
+
 <section class="vid" id="video">
   <div class="wrap">
     <div class="vbox">
-      <div class="vt"><span class="kick">🎬 Xem trong 50 giây</span><h2>Một buổi học E4B Kids diễn ra thế nào?</h2><p>Mở rương kho báu, sửa lỗi cho Bop, vỗ tay chant, hát karaoke, rồi lên đảo chơi game – tất cả trên một trang web, bé tự bấm được.</p><a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Đăng ký cho con</a></div>
+      <div class="vt"><span class="kick">🎬 Xem trong 50 giây</span><h2>Một buổi học E4B Kids diễn ra thế nào?</h2><p>Mở rương kho báu, sửa lỗi cho Bop, vỗ tay chant, hát karaoke, rồi lên đảo chơi game – tất cả trên một trang web, bé tự bấm được.</p><a class="btn btn-or" href="#dang-ky">📝 Đăng ký cho con</a></div>
       <video controls playsinline preload="metadata" poster="media/cach-hoc.jpg"><source src="media/cach-hoc-v2.mp4" type="video/mp4"></video>
     </div>
   </div>
@@ -270,6 +322,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
   <div class="wrap">
     <span class="kick">🏝️ Học xong chưa hết vui</span>
     <h2>Sau mỗi bài, con lên “đảo luyện tập”</h2>
+    <figure class="isl"><img src="img/island.jpg" alt="Bản đồ đảo luyện tập của E4B Kids: 19 bài, trạm ôn tập và rương quà" loading="lazy"><figcaption>🏝️ Bản đồ “Đảo Chặng 0”: mỗi bài là một trạm, qua trạm ôn tập con mở rương quà.</figcaption></figure>
     <div class="after-grid">
       <div class="ac a"><div class="ic">🎮</div><h3>5 trò chơi mỗi bài</h3><p>Bấm bóng, lật thẻ, nói theo có chấm giọng, hát karaoke, lồng tiếng nhân vật. Mỗi trạm qua được là thêm sao ⭐ đổi quà ở cửa hàng của Momo.</p></div>
       <div class="ac b"><div class="ic">🎥</div><h3>Video của con</h3><p>Con quay video khi nói, hát, lồng tiếng – khung hình dễ thương có tên con. Ba mẹ lưu lại, chia sẻ lên Facebook khoe tiến bộ của con.</p></div>
@@ -325,6 +378,32 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
   </div>
 </section>
 
+<section class="sec price" id="gia">
+  <div class="wrap">
+    <span class="kick">🎁 Ưu đãi mua sớm 2026</span>
+    <h2 style="margin-bottom:28px">Một lần đăng ký, trọn hành trình A0 → B2</h2>
+    <div class="pr">
+      <div class="l">
+        <span class="tg">Mua sớm 2026</span>
+        <div class="amt">999K</div>
+        <div class="was">Trọn hành trình học từ A0 đến B2 cho con</div>
+        <p style="margin:18px 0 0;font-size:18px;font-weight:700">Từ 1/1/2027 giá là <s>1.299K</s> – ba mẹ đăng ký trong tháng 12 để giữ giá 999K.</p>
+      </div>
+      <div class="r">
+        <h3>Con nhận được</h3>
+        <ul>
+          <li>Toàn bộ lộ trình từ Level 0 đến Level 5 (A0 → B2)</li>
+          <li>Bài hát karaoke và chant riêng cho từng bài</li>
+          <li>Đảo luyện tập: trò chơi, sao, rương quà, giấy khen</li>
+          <li>Tiếng đọc mẫu cho mọi câu, hình minh họa dễ nhớ</li>
+          <li>Con quay video nói, hát, lồng tiếng để ba mẹ lưu lại</li>
+        </ul>
+        <a class="btn btn-or" href="#dang-ky">📝 Đăng ký giữ giá 999K</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec faq" id="hoi-dap">
   <div class="wrap" style="max-width:860px">
     <span class="kick">❓ Ba mẹ hay hỏi</span>
@@ -333,30 +412,77 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
     <details><summary>Bé mấy tuổi thì học phù hợp?</summary><p>E4B Kids dành cho bé 5–11 tuổi. Bé nhỏ có ba mẹ ngồi cùng bấm bài, bé lớn tự học được.</p></details>
     <details><summary>Học trên thiết bị nào?</summary><p>Điện thoại, iPad hoặc máy tính có trình duyệt. Mỗi tài khoản dùng được tối đa 2 điện thoại/iPad và 1 máy tính.</p></details>
     <details><summary>Có được nghe giọng thật, hát thật không?</summary><p>Có. Mỗi bài có bài hát và chant do các bạn nhỏ hát, kèm karaoke chữ chạy và phụ đề tiếng Việt.</p></details>
+    <details><summary>Giá bao nhiêu, có phải trả thêm khi con lên level mới không?</summary><p>Mua sớm 2026 là 999K cho trọn hành trình học từ A0 đến B2. Hết tháng 12/2026 giá là 1.299K. Ba mẹ nhắn Zalo Cô Lucy để được tư vấn và giữ giá ưu đãi.</p></details>
+    <details><summary>Ba mẹ không giỏi tiếng Anh thì kèm con được không?</summary><p>Được ạ. Mọi câu đều có tiếng đọc mẫu và phụ đề tiếng Việt, ba mẹ chỉ cần ngồi cạnh bấm bài và khen con. Không cần tự phát âm hay giảng giải.</p></details>
+    <details><summary>Con nhút nhát, không dám nói thì sao?</summary><p>Con có thể nói với Bop và Momo, thu lại bằng nút 🎤 Con nói rồi nghe lại giọng mình. Bài còn có hát karaoke và lồng tiếng nhân vật, nên con tập nói qua trò chơi, không bị áp lực.</p></details>
+    <details><summary>Mỗi ngày con nên học bao lâu?</summary><p>Mỗi bài là một chuyến phiêu lưu ngắn, ba mẹ cho con học theo sức của con. Đảo luyện tập có chuỗi 7 ngày học liền với hộp quà để con giữ thói quen học đều.</p></details>
+    <details><summary>E4B Kids khác gì xem video hoặc app học tiếng Anh khác?</summary><p>Con không chỉ xem: con nói thật nhiều, hát, chơi game và được ôn lại ở đảo luyện tập. Lộ trình A0 → B2 do Cô Lucy thiết kế theo từng level rõ ràng.</p></details>
+    <details><summary>Con đã biết một ít tiếng Anh rồi thì bắt đầu từ đâu?</summary><p>Ba mẹ nhắn Zalo Cô Lucy, Cô sẽ hỏi vài câu về con và gợi ý level bắt đầu phù hợp. Con có thể xem thử bài mẫu trước khi quyết định.</p></details>
+    <details><summary>Bài học có hình ảnh và âm thanh gì?</summary><p>Mỗi bài có hình minh họa, tiếng đọc mẫu cho từng câu, một bài hát và một chant riêng. Các bạn Lumi, Kai, Bop và Momo đồng hành cùng con xuyên suốt.</p></details>
     <details><summary>Đăng ký thế nào?</summary><p>Ba mẹ nhắn Zalo Cô Lucy E4B (0876 807 971) để được tư vấn lộ trình và nhận tài khoản học cho con.</p></details>
   </div>
 </section>
 
-<section style="padding:0 0 40px">
+<section class="reg" id="dang-ky">
   <div class="wrap">
-    <div class="final">
-      <img src="../luyen-tap/img/kai_cheer.png" alt="" style="left:3%">
-      <img src="../luyen-tap/img/momo_cheer.png" alt="" style="right:3%">
-      <h2>Cho con bắt đầu chuyến phiêu lưu đầu tiên!</h2>
-      <p>Nhắn Cô Lucy để được tư vấn lộ trình phù hợp với tuổi và trình độ của con, và nhận tài khoản học E4B Kids.</p>
-      <a class="btn btn-wh" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Nhắn Zalo Cô Lucy E4B</a>
-      <div class="phone">Zalo: 0876 807 971 · lucinaenglishclass@gmail.com</div>
+    <span class="kick">📝 Đăng ký cho con</span>
+    <h2>Để lại thông tin – Cô Lucy tư vấn lộ trình cho con</h2>
+    <div class="pill2"><span>🎁 Mua sớm 2026: 999K trọn A0 → B2</span><span>💬 Tư vấn qua Zalo</span><span>🔒 Thông tin chỉ dùng để tư vấn</span></div>
+    <div class="rg">
+      <div class="fm">
+        <form id="regf" novalidate>
+          <h3>Form đăng ký</h3>
+          <div class="sub">Ba mẹ điền 1 phút, Cô Lucy hoặc trợ lý sẽ nhắn Zalo cho ba mẹ.</div>
+          <div class="two"><div><label for="rn">Tên ba mẹ</label><input id="rn" name="name" autocomplete="name" placeholder="VD: Nguyễn Thu Hà" required></div>
+          <div><label for="rp">Số Zalo / điện thoại</label><input id="rp" name="phone" inputmode="tel" autocomplete="tel" placeholder="VD: 09xx xxx xxx" required></div></div>
+          <div class="two"><div><label for="ra">Bé mấy tuổi?</label><select id="ra" name="age"><option value="">Chọn tuổi của bé</option><option>5 tuổi</option><option>6 tuổi</option><option>7 tuổi</option><option>8 tuổi</option><option>9 tuổi</option><option>10 tuổi</option><option>11 tuổi</option></select></div>
+          <div><label for="rl">Con đang biết tiếng Anh ở mức nào?</label><select id="rl" name="level"><option value="">Chọn mức hiện tại</option><option>Chưa biết gì</option><option>Biết một ít từ, câu đơn giản</option><option>Đã học ở trường hoặc trung tâm</option></select></div></div>
+          <label for="rt">Ba mẹ muốn Cô lưu ý gì? (không bắt buộc)</label><textarea id="rt" name="note" rows="2" placeholder="VD: con hay ngại nói, con thích hát…"></textarea>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" id="rb">🚀 Gửi đăng ký</button>
+          <div class="bad" id="rbad"></div>
+          <div class="note2">Bằng việc gửi form, ba mẹ đồng ý để Lucina English Class liên hệ tư vấn.</div>
+        </form>
+        <div class="ok" id="rok"><div class="big">🎉</div><h3>Cảm ơn ba mẹ!</h3><p>Cô Lucy đã nhận thông tin và sẽ nhắn Zalo cho ba mẹ. Ba mẹ cũng có thể quét mã bên cạnh để nhắn Cô ngay.</p></div>
+      </div>
+      <div class="qr">
+        <img class="mm" src="../luyen-tap/img/momo_thumbs.png" alt="">
+        <span class="tag2">Nhắn nhanh hơn</span>
+        <img class="code" src="img/qr_zalo.svg" alt="Mã QR Zalo Cô Lucy E4B 0876 807 971" width="240" height="240">
+        <h3>Quét mã, nhắn Zalo Cô Lucy</h3>
+        <p>Mở Zalo → Quét mã QR, hoặc bấm nút bên dưới nếu ba mẹ đang xem trên điện thoại.</p>
+        <div class="ph">Zalo: 0876 807 971</div>
+        <a class="btn btn-or" style="margin-top:14px" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Mở Zalo Cô Lucy</a>
+        <div class="chn"><a href="https://www.youtube.com/@lucinaenglishclass" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.facebook.com/lucinaenglishclass" target="_blank" rel="noopener">📘 Fanpage</a><a href="https://www.tiktok.com/@tienganhchonguoibanron" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://lucinaenglishclass.com" target="_blank" rel="noopener">🌐 Website</a></div>
+        <div class="addr">📍 Lucina English Class · 68 Phúc Minh, Phú Diễn, Bắc Từ Liêm, Hà Nội</div>
+      </div>
     </div>
   </div>
 </section>
 
+
+
 <footer>E4B Kids · Lucina English Class · Học tiếng Anh vui cùng Cô Lucy<br><a href="/" style="font-weight:800">Đã có tài khoản? Vào học →</a></footer>
-<div class="float-cta"><a class="btn btn-or" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Đăng ký cho con</a></div>
+<div class="float-cta"><a class="btn btn-or" href="#dang-ky">📝 Đăng ký 999K</a></div>
 
 <script>
 document.querySelectorAll('.m').forEach(m=>{const b=m.querySelector('.bubble');b.textContent=m.dataset.say;m.addEventListener('click',()=>{m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');b.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>b.classList.remove('on'),1800)})});
 document.querySelectorAll('.fr').forEach(f=>f.addEventListener('click',()=>{const s=f.querySelector('.say');s.textContent='“'+f.dataset.say+'”';f.animate([{transform:'translateY(0)'},{transform:'translateY(-16px) rotate(-3deg)'},{transform:'translateY(0)'}],{duration:450})}));
 let i=0;const ms=[...document.querySelectorAll('.m')];setInterval(()=>{const m=ms[i++%ms.length];m.click()},2600);
+
+(function(){const f=document.getElementById('regf');if(!f)return;const API='https://script.google.com/macros/s/AKfycbwu697Zq4oI-LUrBcHaTrXGqubMJmAOAzeArYt3AjV7AHgfNSFlOP2WXjDO2IHDS2KY1A/exec';
+const bad=document.getElementById('rbad'),btn=document.getElementById('rb');
+f.addEventListener('submit',e=>{e.preventDefault();bad.style.display='none';
+ const d=Object.fromEntries(new FormData(f).entries());
+ const ph=(d.phone||'').replace(/[^0-9+]/g,'');
+ if(!d.name||d.name.trim().length<2){bad.textContent='Ba mẹ nhập giúp Cô tên nhé.';bad.style.display='block';return}
+ if(ph.length<9||ph.length>13){bad.textContent='Số Zalo/điện thoại chưa đúng, ba mẹ kiểm tra lại giúp Cô nhé.';bad.style.display='block';return}
+ if(d.website){return}
+ btn.disabled=true;btn.textContent='Đang gửi…';
+ fetch(API,{method:'POST',body:JSON.stringify({action:'lead',name:d.name.trim(),phone:ph,age:d.age||'',level:d.level||'',note:(d.note||'').slice(0,500),page:location.href})}).then(r=>r.json()).then(r=>{
+  if(r&&r.ok){f.style.display='none';document.getElementById('rok').style.display='block'}else throw 0
+ }).catch(()=>{bad.innerHTML='Chưa gửi được form lúc này. Ba mẹ quét mã QR hoặc nhắn Zalo <b>0876 807 971</b> giúp Cô nhé.';bad.style.display='block';btn.disabled=false;btn.textContent='🚀 Gửi đăng ký'})
+})})();
 </script>
 </body>
 </html>

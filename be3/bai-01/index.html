@@ -61,6 +61,17 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .gc.g1{background:#ff8a1f}.gc.g2{background:#ff5fa2}.gc.g3{background:#3d8bff}.gc.g4{background:#3cc48a}
 .g1 .gn{color:#ff8a1f}.g2 .gn{color:#ff5fa2}.g3 .gn{color:#3d8bff}.g4 .gn{color:#3cc48a}
 .gnote{position:absolute;left:3cqw;right:3cqw;bottom:2cqw;background:#fff4c9;border-radius:99px;text-align:center;font-weight:700;font-size:2.05cqw;padding:.8cqw 2cqw;box-shadow:0 .5cqw 0 #ffd23f}
+.tc{position:absolute;inset:0;display:flex;align-items:center;gap:3cqw;padding:5cqw 4cqw 4cqw}
+.tc .tp{flex:1.35;height:100%;border-radius:4cqw;overflow:hidden;box-shadow:0 1.2cqw 0 rgba(0,0,0,.12);border:.8cqw solid #fff;cursor:pointer;position:relative}
+.tc .tp img{width:100%;height:100%;object-fit:cover;animation:tz 5s ease-in-out infinite alternate}
+@keyframes tz{from{transform:scale(1.02)}to{transform:scale(1.12) rotate(.6deg)}}
+.tc .tr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center}
+.tc .tk{font-weight:800;font-size:2.6cqw;color:#fff;border-radius:99px;padding:.5cqw 2.4cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.15)}
+.tc .tw{font-weight:800;font-size:11cqw;line-height:1;text-shadow:0 .6cqw 0 rgba(0,0,0,.1)}
+.tc .tv{font-weight:700;font-size:3.2cqw;color:var(--soft)}
+.tc .tb{display:flex;align-items:center;gap:1.6cqw}
+.tc .tb img{height:15cqw;object-fit:contain;animation:bob 1.2s ease-in-out infinite}
+.tc .hear{font:800 3.2cqw 'Baloo 2',sans-serif;border:0;border-radius:99px;padding:1.2cqw 3.6cqw;color:#fff;cursor:pointer;box-shadow:0 .7cqw 0 rgba(0,0,0,.18)}
 .c3.on{animation:jump .6s}
 /* flip game */
 .fg{position:absolute;left:12cqw;right:12cqw;top:12cqw;bottom:3cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:2.4cqw}
@@ -140,9 +151,15 @@ const S=[
    <div class="gc g3"><img class="gi" src="${PIC.all}" alt=""><div class="gn">3</div><div class="gt">Gợi nhớ</div><div class="gp">Đợi con tự nói, đếm thầm đến 5 rồi mới nghe đáp án.</div></div>
    <div class="gc g4"><img class="gi" src="${PIC.bye}" alt=""><div class="gn">4</div><div class="gt">Làm thật</div><div class="gp">Ngoài đời: sáng nói “Hello!”, ra khỏi nhà nói “Bye-bye!” và vẫy tay.</div></div>
   </div><div class="gnote">💛 Không ép con nói – bé thường nghe vài ngày rồi mới bật ra tiếng, vậy là đúng nhịp.</div></div>`},
- {tip:'Chỉ vào từng hình, vẫy tay thật cùng con và nói chậm. Chạm vào ô nào, con nghe từ đó.',
-  html:`<div class="sc"><div class="ttl">Chạm vào hình nhé! 👆</div><div class="row3">${['hello','hi','bye'].map(k=>`<div class="c3 ${k}" data-w="${k}"><img class="im" src="${PIC[k]}" alt=""><div class="lb">${WORD[k]}</div></div>`).join('')}</div></div>`,
-  enter:()=>seq(['hello3'])},
+ {tip:'Chỉ vào hình, vẫy tay thật cùng con và nói chậm “hello”. Chạm vào hình để nghe lại.',
+  html:`<div class="sc bgsky"><div class="ttl">Từ mới số 1<small>Nghe và nói theo cô nhé</small></div><div class="tc" style="top:8cqw"><div class="tp" data-a="hello3"><img src="${PIC.hello}" alt=""></div><div class="tr"><span class="tk" style="background:#ff8a1f">xin chào (buổi sáng)</span><div class="tw" style="color:#ff8a1f">hello</div><div class="tb"><img src="${M}lumi_wave.png" alt=""></div><button class="hear" style="background:#ff8a1f" data-a="hello3">🔊 Nghe lại</button></div></div></div>`,
+  enter:()=>{seq(['hello3']);fxBurst2(['👋','☀️','✨'])}},
+ {tip:'Giơ bàn tay lên chào con “hi!”. “Hi” là cách chào ngắn, thân thiện.',
+  html:`<div class="sc bgsky"><div class="ttl">Từ mới số 2<small>Nghe và nói theo cô nhé</small></div><div class="tc" style="top:8cqw"><div class="tp" data-a="hi2"><img src="${PIC.hi}" alt=""></div><div class="tr"><span class="tk" style="background:#ff5fa2">chào nhanh, thân thiện</span><div class="tw" style="color:#ff5fa2">hi</div><div class="tb"><img src="${M}kai_point.png" alt=""></div><button class="hear" style="background:#ff5fa2" data-a="hi2">🔊 Nghe lại</button></div></div></div>`,
+  enter:()=>{seq(['hi2']);fxBurst2(['✋','⭐','✨'])}},
+ {tip:'Giả vờ đeo ba lô đi ra cửa, vẫy tay “bye-bye”. Con sẽ nhớ đây là lúc chia tay.',
+  html:`<div class="sc bgsky"><div class="ttl">Từ mới số 3<small>Nghe và nói theo cô nhé</small></div><div class="tc" style="top:8cqw"><div class="tp" data-a="bye3"><img src="${PIC.bye}" alt=""></div><div class="tr"><span class="tk" style="background:#3d8bff">tạm biệt</span><div class="tw" style="color:#3d8bff">bye-bye</div><div class="tb"><img src="${M}momo_wave.png" alt=""></div><button class="hear" style="background:#3d8bff" data-a="bye3">🔊 Nghe lại</button></div></div></div>`,
+  enter:()=>{seq(['bye3']);fxBurst2(['👋','🌙','⭐'])}},
  {tip:'Lật 2 thẻ giống nhau. Lật thẻ nào, con nghe từ đó. Con lật nhầm cũng không sao – cười và thử lại.',
   flip:1,
   html:`<div class="sc bgsky"><div class="ttl">Lật thẻ tìm đôi! 🃏</div><div class="score" id="sc">⭐ 0/3</div><div class="fg" id="fg"></div></div>`},
@@ -194,6 +211,7 @@ const FXE={7:['👏','⭐','👏'],8:['👋','✨','👋'],1:['👋','☀️'],2
 const PAL=['#8a3ffc,#ff5fa2','#3d8bff,#8a3ffc','#ff8a1f,#ff5fa2','#3cc48a,#3d8bff','#ff5fa2,#ff8a1f','#8a3ffc,#3d8bff','#e8590c,#f59f00','#0ca678,#1c7ed6','#d6336c,#7048e8','#f76707,#d6336c','#1971c2,#0ca678','#ae3ec9,#f03e3e'];
 function showPic(k){const sa=document.getElementById('sa');if(!sa)return;const im=document.createElement('img');im.className='kb';im.alt='';im.src=SP[k];im.onerror=()=>{if(SPF[k]&&im.dataset.f!=='1'){im.dataset.f='1';im.src=SP[SPF[k]]}};const old=[...sa.querySelectorAll('.kb')];sa.appendChild(im);setTimeout(()=>old.forEach(o=>o.remove()),600)}
 function fxBurst(list){const sa=document.getElementById('sa');if(!sa||!list)return;list.forEach((e,i)=>{const f=document.createElement('div');f.className='fx';f.textContent=e;f.style.left=(12+Math.random()*70)+'%';f.style.top=(45+Math.random()*30)+'%';f.style.animationDelay=(i*.18)+'s';sa.appendChild(f);setTimeout(()=>f.remove(),2200)})}
+function fxBurst2(list){const sa=document.getElementById('stage');if(!sa)return;list.forEach((e,i)=>{const f=document.createElement('div');f.className='fx';f.textContent=e;f.style.left=(8+Math.random()*80)+'%';f.style.top=(55+Math.random()*25)+'%';f.style.animationDelay=(i*.2)+'s';sa.appendChild(f);setTimeout(()=>f.remove(),2300)})}
 async function singStart(){cur=Symbol();stop();const sl=document.getElementById('sl'),sv=document.getElementById('sv'),sb=document.getElementById('sbtn'),ly=document.getElementById('lyr');sb.style.visibility='hidden';
  AU.src=await src('song');AU.onended=()=>{sb.style.visibility='visible';sb.textContent='↻ Hát lại';clearInterval(sint)};AU.play().catch(()=>{});let last=-1,words=[],wi=-1;clearInterval(sint);
  sint=setInterval(()=>{const t=AU.currentTime;let i=-1;LY.forEach((l,j)=>{if(t>=l[0]-0.15)i=j});

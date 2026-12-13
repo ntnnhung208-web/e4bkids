@@ -216,6 +216,14 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 .addr{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .pill2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pill2 span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #f3d9ff}
 @media(max-width:860px){.rg{grid-template-columns:1fr}.fm .two{grid-template-columns:1fr}.qr .mm{height:70px;top:-34px}}
+
+.pay{display:none;text-align:center;padding:6px 4px}
+.pay h3{font-size:24px;font-weight:800;margin:6px 0}
+.pay .qrp{display:flex;justify-content:center;margin:14px 0 6px}.pay .qrp>div{background:#fff;padding:12px;border-radius:18px;border:6px solid #f3e8ff;display:inline-block}
+.pay .amt2{font-size:34px;font-weight:800;color:var(--or);line-height:1.1}
+.pay .bk{background:#f7f2fd;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-size:16.5px;line-height:1.7}
+.pay .bk b{color:var(--ink)}.pay .code{display:inline-block;background:#fff;border:2px dashed var(--or);border-radius:12px;padding:2px 12px;font-weight:800;font-size:20px;letter-spacing:.5px}
+.pay .st2{font-size:15.5px;color:var(--ink2);margin-top:8px}
 </style>
 </head>
 <body>
@@ -429,12 +437,12 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
   <div class="wrap">
     <span class="kick">📝 Đăng ký cho con</span>
     <h2>Để lại thông tin – Cô Lucy tư vấn lộ trình cho con</h2>
-    <div class="pill2"><span>🎁 Mua sớm 2026: 999K trọn A0 → B2</span><span>💬 Tư vấn qua Zalo</span><span>🔒 Thông tin chỉ dùng để tư vấn</span></div>
+    <div class="pill2"><span>🎁 Mua sớm 2026: 999K trọn A0 → B2</span><span>📲 Quét mã thanh toán ngay</span><span>🔒 Thông tin chỉ dùng để tư vấn</span></div>
     <div class="rg">
       <div class="fm">
         <form id="regf" novalidate>
           <h3>Form đăng ký</h3>
-          <div class="sub">Ba mẹ điền 1 phút, Cô Lucy hoặc trợ lý sẽ nhắn Zalo cho ba mẹ.</div>
+          <div class="sub">Ba mẹ điền 1 phút, ba mẹ sẽ thấy mã QR thanh toán ngay sau khi gửi.</div>
           <div class="two"><div><label for="rn">Tên ba mẹ</label><input id="rn" name="name" autocomplete="name" placeholder="VD: Nguyễn Thu Hà" required></div>
           <div><label for="rp">Số Zalo / điện thoại</label><input id="rp" name="phone" inputmode="tel" autocomplete="tel" placeholder="VD: 09xx xxx xxx" required></div></div>
           <div class="two"><div><label for="ra">Bé mấy tuổi?</label><select id="ra" name="age"><option value="">Chọn tuổi của bé</option><option>5 tuổi</option><option>6 tuổi</option><option>7 tuổi</option><option>8 tuổi</option><option>9 tuổi</option><option>10 tuổi</option><option>11 tuổi</option></select></div>
@@ -443,9 +451,18 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" id="rb">🚀 Gửi đăng ký</button>
           <div class="bad" id="rbad"></div>
-          <div class="note2">Bằng việc gửi form, ba mẹ đồng ý để Lucina English Class liên hệ tư vấn.</div>
+          <div class="note2">Bằng việc gửi form, ba mẹ đồng ý để Lucina English Class liên hệ tư vấn. Chỉ chuyển khoản khi ba mẹ đã sẵn sàng đăng ký.</div>
         </form>
-        <div class="ok" id="rok"><div class="big">🎉</div><h3>Cảm ơn ba mẹ!</h3><p>Cô Lucy đã nhận thông tin và sẽ nhắn Zalo cho ba mẹ. Ba mẹ cũng có thể quét mã bên cạnh để nhắn Cô ngay.</p></div>
+        <div class="ok" id="rok"><div class="big">🎉</div><h3>Cảm ơn ba mẹ!</h3><p>Cô Lucy đã nhận thông tin của ba mẹ. Ba mẹ có thể thanh toán ngay bằng cách quét mã dưới đây.</p></div>
+        <div class="pay" id="rpay">
+          <h3>Quét mã để thanh toán</h3>
+          <div class="amt2" id="pamt">999.000đ</div>
+          <div class="st2" id="pnote">Mua sớm 2026 · trọn hành trình A0 → B2</div>
+          <div class="qrp"><div id="vqr"></div></div>
+          <div class="bk">Ngân hàng: <b>TPBank</b><br>Chủ tài khoản: <b>NGUYEN THI NHUNG</b><br>Số tài khoản: <b>64615418888</b><br>Nội dung chuyển khoản: <span class="code" id="pcode">KIDS000000</span></div>
+          <div class="st2">Ba mẹ chuyển khoản đúng số tiền và nội dung nhé. Sau khi chuyển, gửi ảnh chuyển khoản qua Zalo kèm mã trên để Cô Lucy xác nhận và gửi tài khoản học cho con.</div>
+          <a class="btn btn-or" style="margin-top:14px" href="https://zalo.me/0876807971" target="_blank" rel="noopener">💬 Gửi ảnh chuyển khoản qua Zalo</a>
+        </div>
       </div>
       <div class="qr">
         <img class="mm" src="../luyen-tap/img/momo_thumbs.png" alt="">
@@ -467,6 +484,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
 <footer>E4B Kids · Lucina English Class · Học tiếng Anh vui cùng Cô Lucy<br><a href="/" style="font-weight:800">Đã có tài khoản? Vào học →</a></footer>
 <div class="float-cta"><a class="btn btn-or" href="#dang-ky">📝 Đăng ký 999K</a></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.querySelectorAll('.m').forEach(m=>{const b=m.querySelector('.bubble');b.textContent=m.dataset.say;m.addEventListener('click',()=>{m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');b.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>b.classList.remove('on'),1800)})});
 document.querySelectorAll('.fr').forEach(f=>f.addEventListener('click',()=>{const s=f.querySelector('.say');s.textContent='“'+f.dataset.say+'”';f.animate([{transform:'translateY(0)'},{transform:'translateY(-16px) rotate(-3deg)'},{transform:'translateY(0)'}],{duration:450})}));
@@ -474,6 +492,11 @@ let i=0;const ms=[...document.querySelectorAll('.m')];setInterval(()=>{const m=m
 
 (function(){const f=document.getElementById('regf');if(!f)return;const API='https://script.google.com/macros/s/AKfycbwu697Zq4oI-LUrBcHaTrXGqubMJmAOAzeArYt3AjV7AHgfNSFlOP2WXjDO2IHDS2KY1A/exec';
 const bad=document.getElementById('rbad'),btn=document.getElementById('rb');
+const AMT=Date.now()<new Date('2027-01-01T00:00:00+07:00').getTime()?999000:1299000;
+function crc(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}}return('0000'+c.toString(16).toUpperCase()).slice(-4)}
+function vqr(a,t){const F=(i,v)=>i+('0'+v.length).slice(-2)+v;const acc=F('00','A000000727')+F('01',F('00','970423')+F('01','64615418888'))+F('02','QRIBFTTA');const p=F('00','01')+F('01','12')+F('38',acc)+F('53','704')+F('54',String(a))+F('58','VN')+F('62',F('08',t))+'6304';return p+crc(p)}
+const code='KIDS'+String(Math.floor(100000+Math.random()*900000));
+function showPay(c){const box=document.getElementById('rpay');if(!box)return;document.getElementById('pamt').textContent=AMT.toLocaleString('vi-VN')+'đ';document.getElementById('pcode').textContent=c;document.getElementById('pnote').textContent=(AMT===999000?'Mua sớm 2026':'Giá từ 1/1/2027')+' · trọn hành trình A0 → B2';box.style.display='block';let n=0;const d=()=>{const el=document.getElementById('vqr');if(!el||!window.QRCode){if(n++<40)setTimeout(d,150);return}el.innerHTML='';try{new window.QRCode(el,{text:vqr(AMT,c),width:220,height:220,correctLevel:window.QRCode.CorrectLevel.M})}catch(e){}};d()}
 f.addEventListener('submit',e=>{e.preventDefault();bad.style.display='none';
  const d=Object.fromEntries(new FormData(f).entries());
  const ph=(d.phone||'').replace(/[^0-9+]/g,'');
@@ -481,8 +504,8 @@ f.addEventListener('submit',e=>{e.preventDefault();bad.style.display='none';
  if(ph.length<9||ph.length>13){bad.textContent='Số Zalo/điện thoại chưa đúng, ba mẹ kiểm tra lại giúp Cô nhé.';bad.style.display='block';return}
  if(d.website){return}
  btn.disabled=true;btn.textContent='Đang gửi…';
- fetch(API,{method:'POST',body:JSON.stringify({action:'lead',name:d.name.trim(),phone:ph,age:d.age||'',level:d.level||'',note:(d.note||'').slice(0,500),page:location.href})}).then(r=>r.json()).then(r=>{
-  if(r&&r.ok){f.style.display='none';document.getElementById('rok').style.display='block'}else throw 0
+ fetch(API,{method:'POST',body:JSON.stringify({action:'lead',name:d.name.trim(),phone:ph,age:d.age||'',level:d.level||'',note:(d.note||'').slice(0,500),code:code,page:location.href})}).then(r=>r.json()).then(r=>{
+  if(r&&r.ok){f.style.display='none';document.getElementById('rok').style.display='block';showPay(code)}else throw 0
  }).catch(()=>{bad.innerHTML='Chưa gửi được form lúc này. Ba mẹ quét mã QR hoặc nhắn Zalo <b>0876 807 971</b> giúp Cô nhé.';bad.style.display='block';btn.disabled=false;btn.textContent='🚀 Gửi đăng ký'})
 })})();
 </script>

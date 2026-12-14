@@ -117,6 +117,16 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .lyr .v{font-size:2.7cqw;line-height:1.25;color:#fff;opacity:.92;font-weight:600;text-wrap:balance;max-width:100%}
 .q3{gap:2cqw!important}.q3 .tp{flex:1!important}.ql{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;font-weight:800;font-size:3.4cqw;padding:.5cqw 0;line-height:1.2}
 /* ===== ĐIỆN THOẠI ĐỨNG: khung cao, chữ to, ảnh không bị cắt ===== */
+/* ảnh luôn hiện nguyên khung, không cắt mặt: nền mờ cùng màu ảnh */
+.blr{position:absolute;inset:-8%;width:116%!important;height:116%!important;object-fit:cover!important;filter:blur(14px) saturate(1.15);opacity:.9;z-index:0;animation:none!important;border-radius:0!important}
+.tc .tp img:not(.blr),.c3 .im,.gc .gi,.fb img:not(.blr){object-fit:contain!important;position:relative;z-index:1}
+.tc .tp,.c3,.gc,.fb{position:relative}.fb{position:absolute}
+.tc .tp{align-self:center;height:auto!important;aspect-ratio:16/9}
+.tc .tp img:not(.blr){animation:tz2 5s ease-in-out infinite alternate}
+@keyframes tz2{from{transform:scale(1)}to{transform:scale(1.04)}}
+.tc.q3 .tp{flex:1!important}.q3 .tp{display:flex;flex-direction:column;aspect-ratio:auto!important;background:#fff}.q3 .blr{display:none}.q3 .tp img:not(.blr){flex:1;min-height:0;width:100%;height:auto!important;background:#eef}.q3 .ql{position:static;flex:none;font-size:2.9cqw;white-space:nowrap}.gc .blr{display:none}.ql{z-index:2}.gc .gt,.gc .gp{position:relative;z-index:2}
+.ch3{align-items:center}.ch3 .c3{aspect-ratio:16/9}
+.sc>img.pic{object-fit:contain!important;background:rgba(255,255,255,.35)}
 .song .stagearea{height:64%!important}
 .song .stagearea .kb{object-fit:contain!important;animation:kbin .5s ease-out,kbz2 6s ease-out forwards!important}
 .song .stagearea .kbb{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) saturate(1.2);opacity:.85}
@@ -148,15 +158,15 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .gc .gn{width:8cqw;height:8cqw;font-size:5cqw}
 .gnote{font-size:3.5cqw;border-radius:4cqw;padding:1.4cqw 3cqw;bottom:3cqw}
 .tc{flex-direction:column;top:0!important;padding:21cqw 4cqw 4cqw;gap:3cqw}
-.tc .tp{flex:none;width:100%;height:50%}
+.tc .tp{flex:none;width:100%;height:auto!important;aspect-ratio:16/9}
 .tc .tr{flex:1;width:100%;gap:2cqw;min-height:0}
 .tc .tk{font-size:4.6cqw;padding:.8cqw 4cqw}.tc .tw{font-size:21cqw}
 .tc .tb img{height:19cqw}.tc .hear{font-size:5cqw;padding:1.6cqw 6cqw}
-.tc.q3{padding-top:21cqw;gap:2cqw}.tc.q3 .tp{height:auto;flex:1}.tc.q3 .tp img{object-position:50% 30%}
-.ql{font-size:5.4cqw;padding:.8cqw 0}
+.tc.q3{padding-top:21cqw;gap:2cqw}.tc.q3 .tp{height:auto!important;flex:1!important;aspect-ratio:auto!important;min-height:0}
+.q3 .ql{font-size:5.4cqw!important;padding:.8cqw 0}
 .fg{left:5cqw;right:5cqw;top:26cqw;bottom:4cqw;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3cqw}
 .fb span{font-size:6cqw}.fa{font-size:16cqw}.score{font-size:5.4cqw;top:15cqw;left:50%;transform:translateX(-50%);padding:.4cqw 4cqw;white-space:nowrap}
-.ch3{left:5cqw;right:5cqw;top:21cqw;bottom:4cqw;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:3cqw}
+.ch3{left:5cqw;right:5cqw;top:21cqw;bottom:4cqw;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:3cqw}.ch3{align-items:stretch}.ch3 .c3{aspect-ratio:auto}
 .c3 .lb{font-size:6.5cqw}
 .btn{font-size:5.4cqw;padding:2cqw 5cqw}
 #sm{left:22%!important;height:56%!important;bottom:18%}
@@ -238,7 +248,7 @@ const st=document.getElementById('stage'),dots=document.getElementById('dots'),t
 S.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
 document.getElementById('tipb').onclick=()=>tip.classList.toggle('on');
 document.querySelectorAll('img.pic,img.im').forEach(()=>0);
-function fixImgs(el){el.querySelectorAll('img[src^="img/p_"]').forEach(i=>i.addEventListener('error',()=>{i.style.visibility='hidden'}))}
+function fixImgs(el){el.querySelectorAll('img[src^="img/p_"]').forEach(i=>{if(i.classList.contains('kb')||i.classList.contains('kbb')||i.classList.contains('pic')||i.classList.contains('blr')||i.previousElementSibling&&i.previousElementSibling.classList.contains('blr'))return;const b=document.createElement('img');b.className='blr';b.alt='';b.src=i.src;i.parentNode.insertBefore(b,i)});el.querySelectorAll('img[src^="img/p_"]').forEach(i=>i.addEventListener('error',()=>{i.style.visibility='hidden'}))}
 function bind(el,i){
  el.querySelectorAll('[data-a]').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();cur=Symbol();play(x.dataset.a,x.classList.contains('spk')?x:null)}));
  el.querySelectorAll('[data-w]').forEach(c=>c.addEventListener('click',()=>{cur=Symbol();c.classList.remove('on');void c.offsetWidth;c.classList.add('on');play(AUD[c.dataset.w])}));

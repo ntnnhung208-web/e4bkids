@@ -196,9 +196,9 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 <script>
 const M='../../luyen-tap/img/';
 const CH=[["Red, red, red balloon!", "Đỏ, đỏ, đỏ, quả bóng bay!", "w1"], ["Blue, blue, blue ball!", "Xanh, xanh, xanh, quả bóng!", "w2"], ["Yellow, yellow, yellow duck!", "Vàng, vàng, vàng, chú vịt!", "w3"], ["Rainbow colors, hooray!", "Cầu vồng nhiều màu, hoan hô!", "all"]];
-const LY=[[3.0, "Red, red, red balloon!"], [7.0, "Red, red, red balloon!"], [11.8, "Blue, blue, blue ball!"], [14.8, "Yellow, yellow, yellow duck!"], [18.0, "Yellow, yellow, yellow duck!"], [24.8, "Rainbow colors, hooray!"], [31.5, "Red, blue, yellow, hooray!"], [37.5, "Red, blue, yellow, hooray!"], [42.0, "Bye-bye, colors!"], [48.0, ""]];
-const LYV=["Đỏ, đỏ, đỏ, quả bóng bay!", "Đỏ, đỏ, đỏ, quả bóng bay!", "Xanh, xanh, xanh, quả bóng!", "Vàng, vàng, vàng, chú vịt!", "Vàng, vàng, vàng, chú vịt!", "Cầu vồng nhiều màu, hoan hô!", "Đỏ, xanh, vàng, hoan hô!", "Đỏ, xanh, vàng, hoan hô!", "Tạm biệt các màu!", ""];
-const LK=["w1", "w1", "w2", "w3", "w3", "all", "all", "all", "all", "all"];
+const LY=[[1.8, "Red, red, red balloon!"], [4.8, "Red, red, red balloon!"], [7.8, "Blue, blue, blue ball!"], [9.8, "Blue, blue, blue ball!"], [11.8, "Yellow, yellow, yellow duck!"], [14.8, "Yellow, yellow, yellow duck!"], [21.8, "Rainbow colors, hooray!"], [24.8, "Red, blue, yellow, hooray!"], [27.2, "Rainbow colors, hooray!"], [29.2, "Red, blue, yellow, hooray!"], [31.8, "Bye-bye, colors!"], [36.0, ""]];
+const LYV=["Đỏ, đỏ, đỏ, quả bóng bay!", "Đỏ, đỏ, đỏ, quả bóng bay!", "Xanh, xanh, xanh, quả bóng!", "Xanh, xanh, xanh, quả bóng!", "Vàng, vàng, vàng, chú vịt!", "Vàng, vàng, vàng, chú vịt!", "Cầu vồng nhiều màu, hoan hô!", "Đỏ, xanh, vàng, hoan hô!", "Cầu vồng nhiều màu, hoan hô!", "Đỏ, xanh, vàng, hoan hô!", "Tạm biệt các màu!", ""];
+const LK=["w1", "w1", "w2", "w2", "w3", "w3", "all", "all", "all", "all", "all", "all"];
 /* ---------- audio (giải mã qua cổng) ---------- */
 const AU=new Audio();const cache={};let cur=null;
 async function src(n){if(!cache[n])cache[n]=await E4B.url('a/'+n+'.mp3');return cache[n]}
@@ -303,7 +303,7 @@ const SFX={
  win(){[523,659,784,1046,784,1046,1319].forEach((f,i)=>tn(f,i*.11,.25,'triangle',.13));nz(.6,.5,800,5000,.1)}};
 function sfx(n){try{if(n==='page'){const l=['swish','pop','sparkle','boing','bell','whoosh2'];n=l[Math.floor(Math.random()*l.length)]}SFX[n]&&SFX[n]()}catch(e){}}
 /* tay vẫy / vỗ tay khi hát */
-const HM={"5": ["👏", "clap"], "6": ["👏", "clap"], "7": ["👏", "clap"], "8": ["👋", "wave"]};
+const HM={"6": ["👏", "clap"], "7": ["👏", "clap"], "8": ["👏", "clap"], "9": ["👏", "clap"], "10": ["👋", "wave"]};
 function handFx(i){const sa=document.getElementById('sa');if(!sa)return;sa.querySelectorAll('.hand').forEach(h=>h.remove());const h=HM[i];if(!h)return;['hl','hr'].forEach(c=>{const d=document.createElement('div');d.className='hand '+c+' '+h[1];d.textContent=h[0];sa.appendChild(d)})}
 function showPic(k){const sa=document.getElementById('sa');if(!sa)return;const im=document.createElement('img');im.className='kb';im.alt='';im.src=SP[k];im.onerror=()=>{if(SPF[k]&&im.dataset.f!=='1'){im.dataset.f='1';im.src=SP[SPF[k]]}};const old=[...sa.querySelectorAll('.kb,.kbb')];const bg=document.createElement('img');bg.className='kbb';bg.alt='';bg.src=SP[k];sa.appendChild(bg);sa.appendChild(im);setTimeout(()=>old.forEach(o=>o.remove()),600)}
 function fxBurst(list){const sa=document.getElementById('sa');if(!sa||!list)return;list.forEach((e,i)=>{const f=document.createElement('div');f.className='fx';f.textContent=e;f.style.left=(12+Math.random()*70)+'%';f.style.top=(45+Math.random()*30)+'%';f.style.animationDelay=(i*.18)+'s';sa.appendChild(f);setTimeout(()=>f.remove(),2200)})}

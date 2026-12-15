@@ -278,7 +278,7 @@ function sayGame(el){const items=[["w1", "Say red!", "lumi_wave.png", "say1", "a
 const SP=PIC;const SPF={};
 const LK=CH.map(c=>c[2]);
 const PAL=['#8a3ffc,#ff5fa2','#3d8bff,#8a3ffc','#ff8a1f,#ff5fa2','#3cc48a,#3d8bff'];
-const FXE={0:['⭐','✨'],1:['👏','⭐'],2:['✨','⭐'],3:['🎉','⭐','🎉']};
+const FXE=new Proxy({},{get:(o,k)=>[['⭐','✨'],['👏','⭐'],['✨','⭐'],['🎉','⭐','🎉']][k%4]});
 
 /* ---------- hiệu ứng âm thanh (tự tạo, nhỏ nhẹ, không cần tệp) ---------- */
 let _ac=null;function AC(){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();return _ac}catch(e){return null}}

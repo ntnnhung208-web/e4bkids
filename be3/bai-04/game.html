@@ -184,7 +184,7 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .q3 .ql{font-size:2.3cqw;white-space:normal;line-height:1.15;padding:.6cqw .4cqw}
 .fb span{position:relative;z-index:3;font-size:4.8cqw;padding:.9cqw 0;text-shadow:0 .25cqw 0 rgba(0,0,0,.3)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-</head>
+<script src="../games.js?v=1"></script></head>
 <body>
 <div class="app">
   <div class="top"><img src="/logo-e4b.png" alt="E4B" width="34" height="34" style="width:34px;height:34px;border-radius:50%;flex:none;display:block;box-shadow:0 2px 6px rgba(0,0,0,.3)"><div class="t">🎮 Trò chơi · Bài 4: <b>My body</b></div><div class="dots" id="dots"></div><button id="tipb">💛 Ba mẹ</button><a href="/">← Bài học</a></div>
@@ -248,7 +248,18 @@ const S=[
   html:`<div class="sc bgsky"><div class="ttl">Bye-bye! See you! 👋<small>Hẹn gặp lại bé nhé</small></div><img class="pic gb" src="${PIC.all}" style="left:24%;top:22%;height:56%;width:52%"><img class="masc bob" src="${M}lumi_wave.png" style="left:3%;height:50%"><img class="masc bob" src="${M}momo_cheer.png" style="right:3%;height:44%;animation-delay:.6s"></div>${spk('outro')}`,
   enter:()=>seq(['outro','good'])},
 ];
-S.splice(0,S.length,...S.filter((x,i)=>i==0||x.flip||x.choose||(x.html&&x.html.indexOf('id="sq"')>0)));
+(function(){const flip=S.find(x=>x.flip),cover=S[0];
+const mk=(cls,inner)=>`<div class="sc bgsky">${inner}</div>${spk('x')}`;
+const sc=[cover,
+ {tip:'Nghe từ, rồi chạm đúng quả bóng bay có hình đó. Bé chạm nhầm cũng không sao – bóng sẽ lắc và thử lại.',
+  html:mk('',`<div class="ttl" id="bq">Chọc bóng bay! 🎈</div><div class="score" id="bsc">⭐ 0/6</div><div class="bf" id="bf"></div>`),balloon:1},
+ {tip:'Xếp từng từ vào đúng chỗ để thành câu. Bé xếp xong sẽ nghe cả câu. Ba mẹ đọc cùng con nhé.',
+  html:mk('',`<div class="ttl" id="bq">Xếp thành câu nhé! 🧩</div><div class="bw"><div class="bp"><img id="bpic" src="" alt=""></div><div class="slots" id="bslots"></div><div class="tiles" id="btiles"></div></div>`),build:1},
+ {tip:'Nghe từ rồi mở hộp quà tìm đúng hình. Hộp mở nhầm sẽ đóng lại – bé nhớ vị trí để lần sau tìm nhanh hơn.',
+  html:mk('',`<div class="ttl" id="gq">Tìm hộp quà! 🎁</div><div class="score" id="gsc">⭐ 0/3</div><div class="gg" id="gg"></div>`),gift:1},
+ flip];
+S.splice(0,S.length,...sc)})();
+const BUILD_ITEMS=[["Touch your head!", "s1", "w1"], ["Clap your hands!", "s2", "w2"], ["Wiggle your feet!", "s3", "w3"]];
 
 /* ---------- engine ---------- */
 const st=document.getElementById('stage'),dots=document.getElementById('dots'),tip=document.getElementById('tip');let k=0,started=false,sint=null;
@@ -260,7 +271,7 @@ function bind(el,i){
  el.querySelectorAll('[data-a]').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();cur=Symbol();play(x.dataset.a,x.classList.contains('spk')?x:null)}));
  el.querySelectorAll('[data-w]').forEach(c=>c.addEventListener('click',()=>{cur=Symbol();c.classList.remove('on');void c.offsetWidth;c.classList.add('on');play(AUD[c.dataset.w])}));
  const S_=S[i];
- if(S_.flip)flipGame(el);if(S_.choose)chooseGame(el);if(S_.say)sayGame(el);
+ if(S_.flip)flipGame(el);if(S_.balloon)balloonGame(el);if(S_.gift)giftGame(el);if(S_.build)buildGame(el,BUILD_ITEMS);if(S_.choose)chooseGame(el);if(S_.say)sayGame(el);
  const sb=el.querySelector('#sbtn');if(sb&&S_.sing)sb.onclick=singStart;
  fixImgs(el)}
 function flipGame(el){const keys=['w1','w2','w3'];let deck=[...keys,...keys].sort(()=>Math.random()-.5);const fg=el.querySelector('#fg'),sc=el.querySelector('#sc');let first=null,lock=false,got=0;

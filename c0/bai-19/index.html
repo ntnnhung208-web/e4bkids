@@ -76,35 +76,35 @@ body.pseudo .stagewrap{padding:4px 8px}
 .hot::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid var(--sun);opacity:0;transition:opacity .2s}
 .hot:hover::after,.hot:focus-visible::after{opacity:1}
 .hot.play::after{opacity:1;animation:pulse .9s ease-in-out infinite}
-.hot{background:#fff;border:3px solid #7c4dcc;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#7c4dcc;font:700 max(9px,1.9cqw) 'Baloo 2',sans-serif}
+.hot{background:#fff;border:3px solid #7c4dcc;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#7c4dcc;font:700 1.9cqw 'Baloo 2',sans-serif}
 .hot svg{width:62%;height:62%}
 .hot.num svg{width:46%;height:46%}
 .pop{position:absolute;border-radius:50%;border:0;background:transparent;cursor:pointer}
 .mbox{position:absolute;border:4px solid #fff;border-radius:9%/6%;cursor:pointer;display:flex;align-items:center;justify-content:center;
-font:700 max(26px,7cqw) 'Baloo 2',sans-serif;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .35s,opacity .35s;padding:0}
+font:700 7cqw 'Baloo 2',sans-serif;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .35s,opacity .35s;padding:0}
 .mbox:hover{transform:scale(1.04) rotate(-2deg)}.mbox span{animation:mbq 1.4s ease-in-out infinite}
 @keyframes mbq{50%{transform:translateY(-6%) scale(1.08)}}
 .mbox.open{opacity:0;transform:scale(1.25) rotate(8deg);pointer-events:none}
 .mbox.chest{background:linear-gradient(#b8742f,#8a4f1d);border-color:#ffc93c;color:#ffc93c}
 .mbox.chest::before{content:"";position:absolute;left:0;right:0;top:34%;height:7%;background:#ffc93c;opacity:.9}
 .mbox.chest span{position:relative;background:#ffc93c;color:#8a4f1d;border-radius:50%;width:1.25em;height:1.25em;display:flex;align-items:center;justify-content:center;font-size:.8em}
-.mbox.fix{background:#3db54a;border-radius:999px;font-size:max(15px,2.6cqw)}
+.mbox.fix{background:#3db54a;border-radius:999px;font-size:2.6cqw}
 .star{position:absolute;pointer-events:none;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .star.on{transform:scale(1)}
 .ring{position:absolute;border:4.5px solid #3cb371;border-radius:30px;pointer-events:none;opacity:0;transform:scale(.6);transition:all .3s}
 .ring.on{opacity:1;transform:scale(1)}
-.ktitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--pink);color:#fff;font:700 max(13px,3.6cqw) 'Baloo 2',sans-serif;padding:.2em .9em;border-radius:999px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15);white-space:nowrap}
+.ktitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--pink);color:#fff;font:700 3.6cqw 'Baloo 2',sans-serif;padding:.2em .9em;border-radius:999px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15);white-space:nowrap}
 .kara{position:absolute;left:29%;right:24%;top:20%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center}
-.kl{font:700 max(10px,2.6cqw)/1.15 'Baloo 2',sans-serif;color:#2d1460;opacity:.35;transition:all .35s}
-.kl.k0{font-size:max(13px,4.2cqw);opacity:1;color:#2d1460;background:#fff;padding:.25em .5em;border-radius:22px;box-shadow:0 4px 0 rgba(45,20,96,.12)}
-.kvi{font:500 max(10px,2.3cqw)/1.2 'Baloo 2',sans-serif;color:#7c4dcc;margin-top:.25em}
+.kl{font:700 2.6cqw/1.15 'Baloo 2',sans-serif;color:#2d1460;opacity:.35;transition:all .35s}
+.kl.k0{font-size:4.2cqw;opacity:1;color:#2d1460;background:#fff;padding:.25em .5em;border-radius:22px;box-shadow:0 4px 0 rgba(45,20,96,.12)}
+.kvi{font:500 2.3cqw/1.2 'Baloo 2',sans-serif;color:#7c4dcc;margin-top:.25em}
 .kw{display:inline-block;padding:0 .12em;border-radius:.3em;transition:background .12s,color .12s,transform .12s}
 .kw.done{color:#ff8a1f}
 .kw.now{background:#ff8a1f;color:#fff;transform:scale(1.08)}
 .kl.k2{opacity:.18}
-.kplay{font:700 max(11px,2.6cqw) 'Baloo 2',sans-serif;background:var(--orange);color:#fff;border:4px solid #fff;border-radius:999px;padding:.4em 1.1em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);margin-bottom:2%}
+.kplay{font:700 2.6cqw 'Baloo 2',sans-serif;background:var(--orange);color:#fff;border:4px solid #fff;border-radius:999px;padding:.4em 1.1em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);margin-bottom:2%}
 .kara.on .kplay{display:none}
-.sing{position:absolute;left:32%;top:47%;width:36%;height:12.5%;border-radius:999px;background:var(--pink);border:4px solid #fff;color:#fff;font:700 clamp(13px,2.6vw,30px) 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.sing{position:absolute;left:32%;top:47%;width:36%;height:12.5%;border-radius:999px;background:var(--pink);border:4px solid #fff;color:#fff;font:700 2.6cqw 'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .sing.play{animation:bob .6s ease-in-out infinite alternate}
 @keyframes pulse{50%{transform:scale(1.15)}}
 .mic{flex:none;height:44px;border:0;border-radius:999px;padding:0 14px;background:#ff5fa2;color:#fff;font:inherit;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;position:relative;overflow:hidden;white-space:nowrap}
@@ -140,11 +140,11 @@ font:700 max(26px,7cqw) 'Baloo 2',sans-serif;color:#fff;box-shadow:0 6px 0 rgba(
 
 @media(max-width:600px){.bar{flex-wrap:wrap;justify-content:space-between}.bar .btn{flex:1 1 40%;max-width:48%}.dots{order:3;width:100%;justify-content:flex-start}.dot{width:28px;height:28px;font-size:14px}.top .n{display:none}.btn{padding:10px 12px;font-size:17px}#fs{padding:10px 12px}.zoom{display:none}}
 /*h1fix*/@media(max-width:600px){.top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}}
-/*karafix*/.kara{left:21%;right:19%}.k0,.kvi,.kl{text-wrap:balance}
-.gbtn{position:absolute;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 max(9px,2.9cqw) 'Baloo 2',sans-serif;border:max(2px,.4cqw) solid #fff;border-radius:999px;box-shadow:0 6px 0 #b85400,0 10px 20px rgba(0,0,0,.2);animation:gbob 1.4s ease-in-out infinite;white-space:nowrap}.gbtn:hover{filter:brightness(1.08)}@keyframes gbob{50%{transform:translateY(-5px)}}
+/*ovfix*/.kl,.k0,.kvi,.ktitle{overflow-wrap:anywhere;min-width:0;max-width:100%}.hot,.gbtn{flex:none}/*karafix*/.kara{left:21%;right:19%}.k0,.kvi,.kl{text-wrap:balance}
+.gbtn{position:absolute;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 2.9cqw 'Baloo 2',sans-serif;border:.4cqw solid #fff;border-radius:999px;box-shadow:0 6px 0 #b85400,0 10px 20px rgba(0,0,0,.2);animation:gbob 1.4s ease-in-out infinite;white-space:nowrap}.gbtn:hover{filter:brightness(1.08)}@keyframes gbob{50%{transform:translateY(-5px)}}
 .hwbox{position:absolute;left:18%;right:16%;top:19%;bottom:9%;background:#fff;border-radius:3cqw;box-shadow:0 .6cqw 0 rgba(45,20,96,.15);padding:2.2cqw 3cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;color:#2d1460}
-.hwbox ol{margin:0;padding-left:3.4cqw;font:600 max(11px,2.5cqw)/1.35 'Baloo 2',sans-serif;display:flex;flex-direction:column;gap:1cqw}.hwbox b{color:#e8336d}
-.hwgo{align-self:center;animation:gbob 1.4s ease-in-out infinite;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 max(11px,2.6cqw) 'Baloo 2',sans-serif;border:max(2px,.4cqw) solid #fff;border-radius:999px;padding:.35em 1.2em;box-shadow:0 .5cqw 0 #b85400;white-space:nowrap}
+.hwbox ol{margin:0;padding-left:3.4cqw;font:600 2.5cqw/1.35 'Baloo 2',sans-serif;display:flex;flex-direction:column;gap:1cqw}.hwbox b{color:#e8336d}
+.hwgo{align-self:center;animation:gbob 1.4s ease-in-out infinite;background:linear-gradient(#ff9d3d,#ff7a00);color:#fff;text-decoration:none;font:800 2.6cqw 'Baloo 2',sans-serif;border:.4cqw solid #fff;border-radius:999px;padding:.35em 1.2em;box-shadow:0 .5cqw 0 #b85400;white-space:nowrap}
 .lgo{width:38px;height:38px;border-radius:50%;flex:none;display:block;box-shadow:0 2px 6px rgba(0,0,0,.3)}@media(max-width:600px){.lgo{width:32px;height:32px;margin-right:auto}.top h1{display:none}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 
 </head>

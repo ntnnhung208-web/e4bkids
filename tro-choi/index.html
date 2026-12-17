@@ -41,6 +41,9 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .no{animation:wob .45s}@keyframes wob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .bl.pop{animation:none!important;pointer-events:none}.bl.pop .bb{animation:popb .35s ease-out forwards}.bl.pop .bs{opacity:0}
 @keyframes popb{to{transform:scale(1.7);opacity:0}}
+.fc.cw{border:1.8cqw solid var(--c)!important;border-radius:3cqw}.gb .gk .fc.cw,.fb .fc.cw,.mole .fc.cw{border:1.8cqw solid var(--c)!important}
+.hr{position:absolute;left:5cqw;right:5cqw;top:20cqw;bottom:11cqw;display:flex;gap:3cqw}.hc{flex:1;min-width:0;border-radius:3cqw;overflow:hidden;border:.8cqw solid #efe4ff;background:#fff;cursor:pointer;animation:bob 2.4s ease-in-out infinite;box-shadow:0 1cqw 0 #e0d0fb}.hc img{width:100%;height:100%;object-fit:cover;display:block}.hc.done{animation:none;transform:scale(1.04);border-color:var(--gr)}@keyframes bob{50%{transform:translateY(-1.4cqw)}}
+.cap{position:absolute;left:0;right:0;bottom:2.6cqw;text-align:center;font-weight:800;font-size:4.6cqw}
 /* hộp quà */
 .gg{position:absolute;left:6cqw;right:6cqw;top:21cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3cqw}
 .gb{position:relative;cursor:pointer;border-radius:3.4cqw;display:grid;place-items:center;box-shadow:0 1cqw 0 rgba(0,0,0,.18);overflow:hidden}
@@ -80,7 +83,7 @@ body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--
 .score{font-size:5.4cqw;top:19cqw;left:50%;transform:translateX(-50%);padding:.4cqw 4cqw;white-space:nowrap}
 .gg,.fg,.hg{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);top:24cqw;left:5cqw;right:5cqw}.gb .gf,.fa{font-size:15cqw}.gb .gk b,.fb span{font-size:6cqw}.fc.num .dg{font-size:18cqw!important}
 .bw{top:24%}.slot,.tile{font-size:6.4cqw;height:12cqw}.slot{min-width:14cqw}.bl{width:30cqw}.bl .fc.num .dg{font-size:14cqw!important}.bw .bp{aspect-ratio:16/11}.end h2{font-size:10cqw}.end button{font-size:6cqw;padding:2cqw 7cqw}
-.top .t{font-size:17px}}
+.hr{flex-direction:column;top:26cqw;bottom:14cqw}.cap{font-size:7cqw}.top .t{font-size:17px}}
 </style></head><body>
 <div class="app"><div class="top"><img class="lgo" src="/logo-e4b.png" alt="E4B" width="36" height="36"><div class="t">🎮 <b id="tt">Trò chơi</b></div><span class="sp"></span><button class="pri" id="nx">🎲 Game khác</button><a href="../">← Bài học</a></div>
 <div class="chips" id="chips"></div>
@@ -105,7 +108,7 @@ const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
 function burst(ch){const b=document.createElement('div');b.className='burst';for(let i=0;i<10;i++){const s=document.createElement('i');const a=Math.random()*6.28,d=14+Math.random()*16;s.textContent=ch||'⭐';s.style.left='48%';s.style.top='46%';s.style.setProperty('--x',Math.cos(a)*d+'cqw');s.style.setProperty('--y',Math.sin(a)*d+'cqw');b.appendChild(s)}st.appendChild(b);setTimeout(()=>b.remove(),1200)}
 const good=()=>play(D.good);
 /* mặt thẻ: hình, hoặc SỐ to kèm hình nhỏ */
-const face=(it,i)=>it.num?`<div class="fc num" style="background:${COLS[(i||0)%6]}"><span class="dg" style="color:#fff">${it.num}</span><img src="${it.pic}" alt=""></div>`:`<div class="fc"><img src="${it.pic}" alt=""></div>`;
+const face=(it,i)=>CW[(it.w||'').toLowerCase()]?`<div class="fc cw" style="--c:${CW[it.w.toLowerCase()]}"><img src="${it.pic}" alt=""></div>`:it.num?`<div class="fc num" style="background:${COLS[(i||0)%6]}"><span class="dg" style="color:#fff">${it.num}</span><img src="${it.pic}" alt=""></div>`:`<div class="fc"><img src="${it.pic}" alt=""></div>`;
 const spkb=()=>`<button class="spk" aria-label="Nghe lại">🔊</button>`;
 function endScreen(L,gname){const e=document.createElement('div');e.className='end on';e.innerHTML=`<div><h2>Giỏi quá! 🎉</h2><button id="e1">▶ Chơi tiếp</button><br><button class="alt" id="e2">🔁 Chơi lại</button></div>`;st.appendChild(e);sfx('win');burst('🎉');
  e.querySelector('#e1').onclick=()=>next();e.querySelector('#e2').onclick=()=>start(L,gname)}
@@ -127,7 +130,7 @@ function gGift(L){const my=gid,board=pick3(L),order=shuf(board);let r=0,lock=fal
  const sp=setup(L,'Tìm hộp quà! 🎁',`<div class="score" id="sc">⭐ 0/3</div><div class="gg" id="gg"></div>`);const g=st.querySelector('#gg'),sc=st.querySelector('#sc');
  const say=()=>{cur=Symbol();play(order[r].au)};sp.onclick=say;
  shuf([...board,...board]).forEach((it,i)=>{const c=document.createElement('div');c.className='gb';c.style.background=board.some(x=>CW[(x.w||'').toLowerCase()])?'linear-gradient(135deg,#8a3ffc,#ff5fa2)':`linear-gradient(135deg,${COLS[i%6]},${COLS[(i+2)%6]})`;
-  c.innerHTML=`<div class="gf">🎁</div><div class="gk">${face(it,board.indexOf(it))}<b style="background:${colr(it,board.indexOf(it))}">${it.num?'':it.w}</b></div>`;
+  c.innerHTML=`<div class="gf">🎁</div><div class="gk">${face(it,board.indexOf(it))}</div>`;
   c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('open')||c.classList.contains('done'))return;cur=Symbol();c.classList.add('open');sfx('flip');
    if(it===order[r]){lock=true;c.classList.add('done');sfx('match');burst();got++;sc.textContent='⭐ '+got+'/3';await wait(300);await good();await wait(500);if(my!==gid)return;g.querySelectorAll('.gb:not(.done)').forEach(x=>x.classList.remove('open'));r++;if(r<3){lock=false;say()}else endScreen(L,'gift')}
    else{lock=true;c.classList.add('no');sfx('no');await wait(1300);c.classList.remove('open','no');lock=false}};g.appendChild(c)});
@@ -135,27 +138,22 @@ function gGift(L){const my=gid,board=pick3(L),order=shuf(board);let r=0,lock=fal
 /* 3. lật thẻ */
 function gFlip(L){const my=gid,board=pick3(L);let first=null,lock=false,got=0;
  setup(L,'Lật thẻ tìm đôi! 🃏',`<div class="score" id="sc">⭐ 0/3</div><div class="fg" id="fg"></div>`);st.querySelector('.spk').style.display='none';const fg=st.querySelector('#fg'),sc=st.querySelector('#sc');
- shuf([...board,...board]).forEach(it=>{const c=document.createElement('div');c.className='fcd';c.innerHTML=`<div class="fi"><div class="fa">⭐</div><div class="fb">${face(it,board.indexOf(it))}<span style="background:${colr(it,board.indexOf(it))}">${it.num?'':it.w}</span></div></div>`;
+ shuf([...board,...board]).forEach(it=>{const c=document.createElement('div');c.className='fcd';c.innerHTML=`<div class="fi"><div class="fa">⭐</div><div class="fb">${face(it,board.indexOf(it))}</div></div>`;
   c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('open')||c.classList.contains('done'))return;c.classList.add('open');sfx('flip');cur=Symbol();play(it.au);
    if(!first){first=c;c._it=it;return}
    if(first._it===it){const a=first;first=null;await wait(500);a.classList.add('done');c.classList.add('done');a.classList.remove('open');c.classList.remove('open');got++;sc.textContent='⭐ '+got+'/3';sfx('match');burst();await wait(400);if(my!==gid)return;if(got===3)endScreen(L,'flip');else good()}
    else{lock=true;const a=first;first=null;await wait(1100);a.classList.remove('open');c.classList.remove('open');lock=false}};
   c._it=it;fg.appendChild(c)})}
-/* 4. xếp câu */
-function gBuild(L){const my=gid,items=shuf(L.sents).slice(0,3);let i=0,e=0,toks=[],busy=false;
- const sp=setup(L,'Xếp thành câu nhé! 🧩',`<div class="bw"><div class="bp"><img id="bpic" src="" alt=""></div><div class="slots" id="bs"></div><div class="tiles" id="bt"></div></div>`);
- const slots=st.querySelector('#bs'),tiles=st.querySelector('#bt'),pic=st.querySelector('#bpic');
- sp.onclick=()=>{cur=Symbol();play(items[i].au)};
- function round(){const it=items[i];toks=it.t.split(' ');e=0;busy=false;pic.src=it.pic;slots.innerHTML='';tiles.innerHTML='';
-  toks.forEach(()=>{const s=document.createElement('div');s.className='slot';s.innerHTML='&nbsp;';slots.appendChild(s)});
-  let ord=toks.map((_,n)=>n),t0=0;if(toks.length>1)do{ord=shuf(ord)}while(ord.every((v,n)=>v===n)&&t0++<9);
-  ord.forEach(n=>{const t=document.createElement('div');t.className='tile';t.style.background=CW[toks[n].replace(/[^a-z]/gi,'').toLowerCase()]||COLS[n%6];t.textContent=toks[n];
-   t.onclick=async()=>{if(busy||my!==gid||t.classList.contains('gone'))return;
-    if(toks[n]===toks[e]){const s=slots.children[e];s.textContent=toks[e];s.classList.add('on');t.classList.add('gone');sfx('tap');e++;
-     if(e===toks.length){busy=true;cur=Symbol();sfx('match');burst();await wait(300);await play(it.au);await wait(400);await good();await wait(900);if(my!==gid)return;i++;if(i<items.length)round();else endScreen(L,'build')}}
-    else{t.classList.remove('no');void t.offsetWidth;t.classList.add('no');sfx('no')}};tiles.appendChild(t)});
-  cur=Symbol();play(it.au)}
- setTimeout(round,400)}
+/* 4. nghe câu, chạm hình (bé chưa biết chữ) */
+function gBuild(L){const my=gid,board=shuf(L.sents).slice(0,3),order=shuf(board);let r=0,lock=false;
+ const sp=setup(L,'Nghe và chạm hình! 👂',`<div class="score" id="sc">⭐ 0/${order.length}</div><div class="hr" id="hr"></div><div class="cap" id="cap">&nbsp;</div>`);
+ const hr=st.querySelector('#hr'),cap=st.querySelector('#cap'),sc=st.querySelector('#sc');
+ const say=()=>{cur=Symbol();play(order[r].au)};sp.onclick=say;
+ board.forEach((it,i)=>{const c=document.createElement('div');c.className='hc';c.style.animationDelay=(-i*.8)+'s';c.innerHTML=`<img src="${it.pic}" alt="">`;
+  c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('done'))return;cur=Symbol();
+   if(it===order[r]){lock=true;c.classList.add('done');sfx('match');burst();sc.textContent='⭐ '+(r+1)+'/'+order.length;cap.textContent=it.t;await play(it.au);await good();await wait(700);if(my!==gid)return;cap.innerHTML='&nbsp;';r++;if(r<order.length){lock=false;say()}else endScreen(L,'build')}
+   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');sfx('no')}};hr.appendChild(c)});
+ setTimeout(say,400)}
 /* 5. đập chuột */
 function gWhack(L){const my=gid,board=pick3(L),rounds=shuf([...board,board[0]]).slice(0,4);let r=0,lock=false,free=[0,1,2,3,4,5];
  const sp=setup(L,'Chạm đúng bạn nhé! 🐹',`<div class="score" id="sc">⭐ 0/${rounds.length}</div><div class="hg" id="hg"></div>`);const hg=st.querySelector('#hg'),sc=st.querySelector('#sc');

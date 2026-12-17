@@ -103,10 +103,16 @@ function stopA(){try{AU.pause()}catch(e){}document.querySelectorAll('.spk.on').f
 async function play(p,btn){stopA();try{AU.src=await src(p);if(btn)btn.classList.add('on');await new Promise(r=>{AU.onended=r;AU.onerror=r;AU.play().catch(r)})}catch(e){}if(btn)btn.classList.remove('on')}
 let _ac=null;const AC=()=>{try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();return _ac}catch(e){return null}};
 function tn(f,t,d,ty,v,to){const a=AC();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';const t0=a.currentTime+t;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v||.12,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
-const SFX={pop(){tn(500,0,.14,'sine',.2,1100);tn(900,.08,.12,'triangle',.1)},flip(){tn(700,0,.08,'triangle',.08,1000)},match(){[523,659,784,1046].forEach((f,i)=>tn(f,i*.09,.22,'triangle',.13))},no(){tn(260,0,.22,'sine',.16,170);tn(200,.16,.3,'sine',.14,130)},tap(){tn(740,0,.08,'sine',.12,980)},win(){[523,659,784,1046,784,1046,1319].forEach((f,i)=>tn(f,i*.11,.25,'triangle',.13))},boing(){tn(220,0,.3,'sine',.18,660)}};
+const SFX={pop(){tn(500,0,.14,'sine',.2,1100);tn(900,.08,.12,'triangle',.1)},flip(){tn(700,0,.08,'triangle',.08,1000)},match(){[523,659,784,1046].forEach((f,i)=>tn(f,i*.09,.22,'triangle',.13))},no(){tn(230,0,.2,'sawtooth',.09,190);tn(215,.27,.26,'sawtooth',.09,170)},ting(){[1568,2093,2637,3136].forEach((f,i)=>{tn(f,i*.13,.55,'sine',.1);tn(f*2,i*.13,.3,'sine',.03)})},tada(){[523,659,784].forEach(f=>tn(f,0,.5,'triangle',.1));[1046,1318,1568].forEach((f,i)=>tn(f,.22+i*.08,.5,'triangle',.1))},wow(){tn(400,0,.45,'sine',.14,1400);tn(1400,.45,.25,'triangle',.1)},tap(){tn(740,0,.08,'sine',.12,980)},win(){[523,659,784,1046,784,1046,1319].forEach((f,i)=>tn(f,i*.11,.25,'triangle',.13))},boing(){tn(220,0,.3,'sine',.18,660)}};
 const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
 function burst(ch){const b=document.createElement('div');b.className='burst';for(let i=0;i<10;i++){const s=document.createElement('i');const a=Math.random()*6.28,d=14+Math.random()*16;s.textContent=ch||'⭐';s.style.left='48%';s.style.top='46%';s.style.setProperty('--x',Math.cos(a)*d+'cqw');s.style.setProperty('--y',Math.sin(a)*d+'cqw');b.appendChild(s)}st.appendChild(b);setTimeout(()=>b.remove(),1200)}
-const good=()=>play(D.good);
+/* khen đa dạng: ting ting / giọng khen / tada / wow — không lặp lại kiểu vừa dùng */
+let lastPraise=-1;
+const good=async()=>{let k;do{k=Math.floor(Math.random()*5)}while(k===lastPraise);lastPraise=k;
+ if(k===0||k===1){sfx('ting');await wait(750)}
+ else if(k===2){await play(D.good)}
+ else if(k===3){sfx('tada');await wait(250);sfx('ting');await wait(700)}
+ else{sfx('wow');await wait(900)}};
 /* mặt thẻ: hình, hoặc SỐ to kèm hình nhỏ */
 const face=(it,i)=>CW[(it.w||'').toLowerCase()]?`<div class="fc cw" style="--c:${CW[it.w.toLowerCase()]}"><img src="${it.pic}" alt=""></div>`:it.num?`<div class="fc num" style="background:${COLS[(i||0)%6]}"><span class="dg" style="color:#fff">${it.num}</span><img src="${it.pic}" alt=""></div>`:`<div class="fc"><img src="${it.pic}" alt=""></div>`;
 const spkb=()=>`<button class="spk" aria-label="Nghe lại">🔊</button>`;

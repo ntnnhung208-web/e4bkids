@@ -1,39 +1,176 @@
 <!doctype html>
-<html lang="vi"><head><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>E4B Kids · Trò chơi cho bé</title>
-
-
-
-
-
-
-
-
-
-
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<script src="/gate/gate.js?v=8"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#2d1460;color:#fff;font:19px/1.5 'Baloo 2',system-ui,sans-serif;padding:32px max(5vw,16px)}
-h1{font-size:clamp(28px,5vw,44px);margin:0 0 4px}p{opacity:.8;margin:0 0 28px}
-h2{font-size:24px;margin:24px 0 12px;color:#ffc93c}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-a.card{display:block;background:#fff;color:#2d1460;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-a.card div{padding:12px 14px;font-weight:600}a.card small{display:block;font-weight:500;color:#7c4dcc}
-div.soon{display:block;background:rgba(255,255,255,.12);color:#fff;border-radius:18px;overflow:hidden;border:2px dashed rgba(255,255,255,.35)}div.soon .e{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:54px}div.soon div.t{padding:12px 14px;font-weight:600}div.soon small{display:block;font-weight:500;color:#ffc93c}
+:root{--ink:#3b2a5a;--soft:#7a6a96;--or:#ff8a1f;--pk:#ff5fa2;--gr:#3cc48a;--bl:#3d8bff;--pu:#8a3ffc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:manipulation}
+.app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.top img.lgo{width:36px;height:36px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3);flex:none}
+.top .t{font-weight:800;font-size:20px;white-space:nowrap}.top .t b{color:var(--or)}
+.top .sp{flex:1}
+.top a,.top button{font:700 15px 'Baloo 2',sans-serif;color:var(--soft);text-decoration:none;background:#fff;border:0;border-radius:99px;padding:6px 14px;box-shadow:0 3px 0 #e6d9ff;cursor:pointer;white-space:nowrap}
+.top button.pri{background:var(--or);color:#fff;box-shadow:0 3px 0 #b85400}
+.chips{display:flex;gap:8px;padding:0 14px 8px;overflow-x:auto;white-space:nowrap}
+.chips button{font:700 14px 'Baloo 2',sans-serif;color:var(--soft);background:#fff;border:0;border-radius:99px;padding:5px 12px;box-shadow:0 2px 0 #e6d9ff;cursor:pointer;flex:none}
+.chips button.on{background:var(--pu);color:#fff}
+.mid{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px 14px}
+.stage{position:relative;width:min(100%,calc((100vh - 150px)*16/9));aspect-ratio:16/9;container-type:size;background:#fffdf8;border-radius:30px;border:8px solid #fff;box-shadow:0 0 0 4px #e6d9ff,0 18px 40px rgba(59,42,90,.18);overflow:hidden}
+.sc{position:absolute;inset:0}.bgsky{background:linear-gradient(180deg,#bfe3ff 0%,#e9f6ff 55%,#bff0c4 56%,#8fd9a0 100%)}
+.ttl{position:absolute;left:0;right:0;top:2.4cqw;text-align:center;font-weight:800;font-size:5cqw;line-height:1.05;pointer-events:none}.ttl small{display:block;font-size:2.6cqw;color:var(--soft);font-weight:600}
+.score{position:absolute;left:2.5cqw;top:2.5cqw;font-weight:800;font-size:3.4cqw;background:#fff;border-radius:99px;padding:.4cqw 2cqw;box-shadow:0 .4cqw 0 #e6d9ff;z-index:3}
+.spk{position:absolute;top:2.5cqw;right:2.5cqw;width:7cqw;height:7cqw;border-radius:50%;border:.5cqw solid var(--pu);background:#fff;color:var(--pu);font-size:3.4cqw;display:grid;place-items:center;cursor:pointer;z-index:3}
+.spk.on{animation:ring 1s infinite}@keyframes ring{50%{box-shadow:0 0 0 1.4cqw rgba(138,63,252,.25)}}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:6}.burst i{position:absolute;font-style:normal;font-size:5cqw;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(1.3);opacity:0}}
+.dg{font-weight:800;line-height:1}
+/* bóng bay */
+.bf{position:absolute;left:0;right:0;top:13%;bottom:0;overflow:hidden}
+.bl{position:absolute;width:25cqw;cursor:pointer;animation:rise 10s linear infinite}
+@keyframes rise{from{top:108%}to{top:-62%}}
+.bl .bb{position:relative;width:100%;aspect-ratio:.86;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;box-shadow:inset -2.2cqw -2.4cqw 0 rgba(0,0,0,.14),inset 1.6cqw 1.6cqw 0 rgba(255,255,255,.35);display:grid;place-items:center}
+.bl .fc{width:68%;aspect-ratio:1;border-radius:50%;border:.7cqw solid #fff;background:#fff;overflow:hidden;display:grid;place-items:center;position:relative}
+.fc{position:relative;display:grid;place-items:center;overflow:hidden}.fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fc.num img{position:absolute;right:-4%;bottom:-4%;width:38%;height:38%;border-radius:50%;border:.4cqw solid #fff}
+.fc.num .dg{font-size:11cqw}
+.bl .bs{width:.5cqw;height:9cqw;background:#9a8ab8;margin:0 auto;border-radius:1cqw}
+.no{animation:wob .45s}@keyframes wob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.bl.pop{animation:none!important;pointer-events:none}.bl.pop .bb{animation:popb .35s ease-out forwards}.bl.pop .bs{opacity:0}
+@keyframes popb{to{transform:scale(1.7);opacity:0}}
+/* hộp quà */
+.gg{position:absolute;left:6cqw;right:6cqw;top:21cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3cqw}
+.gb{position:relative;cursor:pointer;border-radius:3.4cqw;display:grid;place-items:center;box-shadow:0 1cqw 0 rgba(0,0,0,.18);overflow:hidden}
+.gb .gf{font-size:10cqw;line-height:1}.gb .gk{position:absolute;inset:0;display:none;background:#fff;border:.8cqw solid #efe4ff;border-radius:3.4cqw}
+.gb .gk .fc{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0}
+.gb .gk .fc.num .dg{font-size:9cqw}.gb .gk b{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;font-size:4cqw;padding:.3cqw 0;text-shadow:0 .25cqw 0 rgba(0,0,0,.3);z-index:2}
+.gb.open .gk{display:block;animation:pk .35s}.gb.open .gf{display:none}.gb.done{box-shadow:0 0 0 1cqw rgba(60,196,138,.6)}
+@keyframes pk{from{transform:scale(.6) rotate(-8deg)}to{transform:none}}
+/* lật thẻ */
+.fg{position:absolute;left:6cqw;right:6cqw;top:21cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3cqw}
+.fcd{perspective:80cqw;cursor:pointer}.fi{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fcd.open .fi,.fcd.done .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:3.4cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:grid;place-items:center}
+.fa{background:linear-gradient(135deg,#8a3ffc,#ff5fa2);font-size:10cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.18)}
+.fb{transform:rotateY(180deg);background:#fff;border:.8cqw solid #efe4ff}.fb .fc{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0}.fb .fc.num .dg{font-size:9cqw}
+.fb span{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;font-size:4cqw;padding:.3cqw 0;z-index:2;text-shadow:0 .25cqw 0 rgba(0,0,0,.3)}
+.fcd.done .fb{border-color:var(--gr);box-shadow:0 0 0 1cqw rgba(60,196,138,.5)}
+.gb .gk .fc,.fb .fc,.mole .fc{width:100%!important;height:100%!important}
+/* xếp câu */
+.bw{position:absolute;left:4cqw;right:4cqw;top:14%;bottom:4cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:1.6cqw}
+.bw .bp{flex:1;min-height:0;aspect-ratio:16/10;max-width:100%;background:#fff;border-radius:3cqw;border:.7cqw solid #efe4ff;overflow:hidden;box-shadow:0 1cqw 0 #e0d0fb}
+.bw .bp img{width:100%;height:100%;object-fit:cover;display:block}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:1.8cqw;justify-content:center;min-height:9cqw}
+.slot{min-width:11cqw;height:9.5cqw;border-radius:2.4cqw;border:.5cqw dashed #b9a5e6;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:800;font-size:5.2cqw;padding:0 1.6cqw}
+.slot.on{border-style:solid;border-color:var(--gr);background:#fff;animation:pk .3s}
+.tile{height:9.5cqw;border-radius:2.4cqw;padding:0 2.4cqw;display:grid;place-items:center;font-weight:800;font-size:5.2cqw;color:#fff;cursor:pointer;box-shadow:0 .9cqw 0 rgba(0,0,0,.2)}.tile.gone{visibility:hidden}
+/* đập chuột */
+.hg{position:absolute;left:6cqw;right:6cqw;top:21cqw;bottom:3cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2cqw}
+.hole{position:relative;overflow:hidden;border-radius:0 0 4cqw 4cqw}
+.hole:after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:34%;background:#8b5a2b;border-radius:50% 50% 4cqw 4cqw/40% 40% 4cqw 4cqw;box-shadow:inset 0 1cqw 0 rgba(0,0,0,.25);z-index:2}
+.mole{position:absolute;left:12%;right:12%;bottom:16%;top:6%;background:#fff;border:.7cqw solid #efe4ff;border-radius:3cqw;transform:translateY(105%);transition:transform .28s;cursor:pointer;z-index:1;display:grid;place-items:center;overflow:hidden}
+.mole.up{transform:none}.mole .fc{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0}.mole .fc.num .dg{font-size:8cqw}
+/* kết thúc */
+.end{position:absolute;inset:0;display:none;place-items:center;background:rgba(255,253,248,.88);z-index:8;text-align:center}.end.on{display:grid}
+.end h2{margin:0;font-size:7cqw}.end button{font:800 4cqw 'Baloo 2',sans-serif;color:#fff;background:var(--or);border:0;border-radius:99px;padding:1.2cqw 5cqw;box-shadow:0 .8cqw 0 #b85400;margin:2cqw 1cqw 0;cursor:pointer}.end button.alt{background:#fff;color:var(--soft);box-shadow:0 .8cqw 0 #e6d9ff}
+@media(max-width:700px){.stage{width:100%;height:100%;aspect-ratio:auto;border-width:5px;border-radius:20px}.ttl{font-size:8cqw;top:3cqw}.ttl small{font-size:4.2cqw}.spk{width:12cqw;height:12cqw;font-size:6cqw;top:3cqw;right:3cqw}
+.score{font-size:5.4cqw;top:19cqw;left:50%;transform:translateX(-50%);padding:.4cqw 4cqw;white-space:nowrap}
+.gg,.fg,.hg{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);top:24cqw;left:5cqw;right:5cqw}.gb .gf,.fa{font-size:15cqw}.gb .gk b,.fb span{font-size:6cqw}.fc.num .dg{font-size:18cqw!important}
+.bw{top:24%}.slot,.tile{font-size:6.4cqw;height:12cqw}.slot{min-width:14cqw}.bl{width:30cqw}.bl .fc.num .dg{font-size:14cqw!important}.bw .bp{aspect-ratio:16/11}.end h2{font-size:10cqw}.end button{font-size:6cqw;padding:2cqw 7cqw}
+.top .t{font-size:17px}}
 </style></head><body>
-<a href="../" style="color:#ffc93c;text-decoration:none;font-weight:600">← Bài giảng</a>
-<h1 style="margin-top:10px">🎮 Trò chơi cho bé 3+</h1>
-<p>Chơi lại các từ đã học · Ba mẹ ngồi cạnh con nhé</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px"><span style="background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px">🎈 Chọc bóng bay</span><span style="background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px">🧩 Xếp từ thành câu</span><span style="background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px">🎁 Tìm hộp quà · 🃏 Lật thẻ</span></div>
-<h2>Chọn bài để chơi</h2>
-<div class="grid">
-<a class="card" href="../be3/bai-01/game.html"><img src="../be3/bai-01/img/cover.jpg" alt="Trò chơi Bài 1 Hello!"><div>🎮 Bài 1 · Hello!<small>hello · hi · bye-bye · 4 trò chơi</small></div></a>
-<a class="card" href="../be3/bai-02/game.html"><img src="../be3/bai-02/img/cover.jpg" alt="Trò chơi Bài 2 Colors"><div>🎮 Bài 2 · Colors<small>red · blue · yellow · 4 trò chơi</small></div></a>
-<a class="card" href="../be3/bai-03/game.html"><img src="../be3/bai-03/img/cover.jpg" alt="Trò chơi Bài 3 Numbers 1-3"><div>🎮 Bài 3 · Numbers 1-3<small>one · two · three · 4 trò chơi</small></div></a>
-<a class="card" href="../be3/bai-04/game.html"><img src="../be3/bai-04/img/cover.jpg" alt="Trò chơi Bài 4 My body"><div>🎮 Bài 4 · My body<small>head · hands · feet · 4 trò chơi</small></div></a>
-<a class="card" href="../be3/bai-05/game.html"><img src="../be3/bai-05/img/cover.jpg" alt="Trò chơi Bài 5 My family"><div>🎮 Bài 5 · My family<small>mum · dad · baby · 4 trò chơi</small></div></a>
-<a class="card" href="../be3/bai-06/game.html"><img src="../be3/bai-06/img/cover.jpg" alt="Trò chơi Bài 6 Pets"><div>🎮 Bài 6 · Pets<small>cat · dog · fish · 4 trò chơi</small></div></a>
-</div>
-</body></html>
+<div class="app"><div class="top"><img class="lgo" src="/logo-e4b.png" alt="E4B" width="36" height="36"><div class="t">🎮 <b id="tt">Trò chơi</b></div><span class="sp"></span><button class="pri" id="nx">🎲 Game khác</button><a href="../">← Bài học</a></div>
+<div class="chips" id="chips"></div>
+<div class="mid"><div class="stage" id="stage"></div></div></div>
+<script>
+(async()=>{
+const D=await (await fetch('data.json?v='+Date.now())).json();
+const st=document.getElementById('stage'),tt=document.getElementById('tt');
+const COLS=['#ff5fa2','#3d8bff','#ff8a1f','#3cc48a','#8a3ffc','#f2a900'];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* âm thanh */
+const AU=new Audio();const cache={};let cur=null,gid=0;
+async function src(p){if(!cache[p])cache[p]=await E4B.url(p);return cache[p]}
+function stopA(){try{AU.pause()}catch(e){}document.querySelectorAll('.spk.on').forEach(e=>e.classList.remove('on'))}
+async function play(p,btn){stopA();try{AU.src=await src(p);if(btn)btn.classList.add('on');await new Promise(r=>{AU.onended=r;AU.onerror=r;AU.play().catch(r)})}catch(e){}if(btn)btn.classList.remove('on')}
+let _ac=null;const AC=()=>{try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();return _ac}catch(e){return null}};
+function tn(f,t,d,ty,v,to){const a=AC();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';const t0=a.currentTime+t;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v||.12,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+const SFX={pop(){tn(500,0,.14,'sine',.2,1100);tn(900,.08,.12,'triangle',.1)},flip(){tn(700,0,.08,'triangle',.08,1000)},match(){[523,659,784,1046].forEach((f,i)=>tn(f,i*.09,.22,'triangle',.13))},no(){tn(260,0,.22,'sine',.16,170);tn(200,.16,.3,'sine',.14,130)},tap(){tn(740,0,.08,'sine',.12,980)},win(){[523,659,784,1046,784,1046,1319].forEach((f,i)=>tn(f,i*.11,.25,'triangle',.13))},boing(){tn(220,0,.3,'sine',.18,660)}};
+const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+function burst(ch){const b=document.createElement('div');b.className='burst';for(let i=0;i<10;i++){const s=document.createElement('i');const a=Math.random()*6.28,d=14+Math.random()*16;s.textContent=ch||'⭐';s.style.left='48%';s.style.top='46%';s.style.setProperty('--x',Math.cos(a)*d+'cqw');s.style.setProperty('--y',Math.sin(a)*d+'cqw');b.appendChild(s)}st.appendChild(b);setTimeout(()=>b.remove(),1200)}
+const good=()=>play(D.good);
+/* mặt thẻ: hình, hoặc SỐ to kèm hình nhỏ */
+const face=(it,i)=>it.num?`<div class="fc num" style="background:${COLS[(i||0)%6]}"><span class="dg" style="color:#fff">${it.num}</span><img src="${it.pic}" alt=""></div>`:`<div class="fc"><img src="${it.pic}" alt=""></div>`;
+const spkb=()=>`<button class="spk" aria-label="Nghe lại">🔊</button>`;
+function endScreen(L,gname){const e=document.createElement('div');e.className='end on';e.innerHTML=`<div><h2>Giỏi quá! 🎉</h2><button id="e1">▶ Chơi tiếp</button><br><button class="alt" id="e2">🔁 Chơi lại</button></div>`;st.appendChild(e);sfx('win');burst('🎉');
+ e.querySelector('#e1').onclick=()=>next();e.querySelector('#e2').onclick=()=>start(L,gname)}
+function setup(L,title,inner){st.innerHTML=`<div class="sc bgsky"><div class="ttl">${title}<small>Bài ${L.n} · ${L.title}</small></div>${inner}</div>${spkb()}`;return st.querySelector('.spk')}
+const pick3=L=>shuf(L.words).slice(0,3);
+/* 1. bóng bay */
+function gBalloon(L){const my=gid,board=pick3(L);const rounds=shuf([...board,board[0]]).slice(0,4);let r=0,lock=false;
+ const sp=setup(L,'Chọc bóng bay! 🎈',`<div class="score" id="sc">⭐ 0/${rounds.length}</div><div class="bf" id="bf"></div>`);const f=st.querySelector('#bf'),sc=st.querySelector('#sc');
+ const say=()=>{cur=Symbol();play(rounds[r].au)};sp.onclick=say;const xs=shuf([6,38,70]);
+ board.forEach((it,i)=>{const b=document.createElement('div');b.className='bl';b.style.left=xs[i]+'%';b.style.animationDuration=(9+i*1.6)+'s';b.style.animationDelay=(-i*3.2)+'s';
+  b.innerHTML=`<div class="bb" style="background:radial-gradient(circle at 35% 30%,${COLS[i]}cc,${COLS[i]})">${face(it,i).replace(/background:#[0-9a-f]+/,'background:#fff').replace('style="background:#fff"','').replace(/<span class="dg" style="color:#fff">/,'<span class="dg" style="color:'+COLS[i]+'">')}</div><div class="bs"></div>`;
+  b.onclick=async()=>{if(lock||my!==gid)return;cur=Symbol();
+   if(it===rounds[r]){lock=true;b.classList.add('pop');sfx('pop');burst();sc.textContent='⭐ '+(r+1)+'/'+rounds.length;await wait(250);await good();await wait(300);if(my!==gid)return;r++;
+    if(r<rounds.length){lock=false;f.querySelectorAll('.bl').forEach(x=>x.classList.remove('pop'));say()}else endScreen(L,'balloon')}
+   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx('no')}};f.appendChild(b)});
+ setTimeout(say,400)}
+/* 2. hộp quà */
+function gGift(L){const my=gid,board=pick3(L),order=shuf(board);let r=0,lock=false,got=0;
+ const sp=setup(L,'Tìm hộp quà! 🎁',`<div class="score" id="sc">⭐ 0/3</div><div class="gg" id="gg"></div>`);const g=st.querySelector('#gg'),sc=st.querySelector('#sc');
+ const say=()=>{cur=Symbol();play(order[r].au)};sp.onclick=say;
+ shuf([...board,...board]).forEach((it,i)=>{const c=document.createElement('div');c.className='gb';c.style.background=`linear-gradient(135deg,${COLS[i%6]},${COLS[(i+2)%6]})`;
+  c.innerHTML=`<div class="gf">🎁</div><div class="gk">${face(it,board.indexOf(it))}<b style="background:${COLS[board.indexOf(it)]}">${it.num?'':it.w}</b></div>`;
+  c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('open')||c.classList.contains('done'))return;cur=Symbol();c.classList.add('open');sfx('flip');
+   if(it===order[r]){lock=true;c.classList.add('done');sfx('match');burst();got++;sc.textContent='⭐ '+got+'/3';await wait(300);await good();await wait(500);if(my!==gid)return;g.querySelectorAll('.gb:not(.done)').forEach(x=>x.classList.remove('open'));r++;if(r<3){lock=false;say()}else endScreen(L,'gift')}
+   else{lock=true;c.classList.add('no');sfx('no');await wait(1300);c.classList.remove('open','no');lock=false}};g.appendChild(c)});
+ setTimeout(say,400)}
+/* 3. lật thẻ */
+function gFlip(L){const my=gid,board=pick3(L);let first=null,lock=false,got=0;
+ setup(L,'Lật thẻ tìm đôi! 🃏',`<div class="score" id="sc">⭐ 0/3</div><div class="fg" id="fg"></div>`);st.querySelector('.spk').style.display='none';const fg=st.querySelector('#fg'),sc=st.querySelector('#sc');
+ shuf([...board,...board]).forEach(it=>{const c=document.createElement('div');c.className='fcd';c.innerHTML=`<div class="fi"><div class="fa">⭐</div><div class="fb">${face(it,board.indexOf(it))}<span style="background:${COLS[board.indexOf(it)]}">${it.num?'':it.w}</span></div></div>`;
+  c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('open')||c.classList.contains('done'))return;c.classList.add('open');sfx('flip');cur=Symbol();play(it.au);
+   if(!first){first=c;c._it=it;return}
+   if(first._it===it){const a=first;first=null;await wait(500);a.classList.add('done');c.classList.add('done');a.classList.remove('open');c.classList.remove('open');got++;sc.textContent='⭐ '+got+'/3';sfx('match');burst();await wait(400);if(my!==gid)return;if(got===3)endScreen(L,'flip');else good()}
+   else{lock=true;const a=first;first=null;await wait(1100);a.classList.remove('open');c.classList.remove('open');lock=false}};
+  c._it=it;fg.appendChild(c)})}
+/* 4. xếp câu */
+function gBuild(L){const my=gid,items=shuf(L.sents).slice(0,3);let i=0,e=0,toks=[],busy=false;
+ const sp=setup(L,'Xếp thành câu nhé! 🧩',`<div class="bw"><div class="bp"><img id="bpic" src="" alt=""></div><div class="slots" id="bs"></div><div class="tiles" id="bt"></div></div>`);
+ const slots=st.querySelector('#bs'),tiles=st.querySelector('#bt'),pic=st.querySelector('#bpic');
+ sp.onclick=()=>{cur=Symbol();play(items[i].au)};
+ function round(){const it=items[i];toks=it.t.split(' ');e=0;busy=false;pic.src=it.pic;slots.innerHTML='';tiles.innerHTML='';
+  toks.forEach(()=>{const s=document.createElement('div');s.className='slot';s.innerHTML='&nbsp;';slots.appendChild(s)});
+  let ord=toks.map((_,n)=>n),t0=0;if(toks.length>1)do{ord=shuf(ord)}while(ord.every((v,n)=>v===n)&&t0++<9);
+  ord.forEach(n=>{const t=document.createElement('div');t.className='tile';t.style.background=COLS[n%6];t.textContent=toks[n];
+   t.onclick=async()=>{if(busy||my!==gid||t.classList.contains('gone'))return;
+    if(toks[n]===toks[e]){const s=slots.children[e];s.textContent=toks[e];s.classList.add('on');t.classList.add('gone');sfx('tap');e++;
+     if(e===toks.length){busy=true;cur=Symbol();sfx('match');burst();await wait(300);await play(it.au);await wait(400);await good();await wait(900);if(my!==gid)return;i++;if(i<items.length)round();else endScreen(L,'build')}}
+    else{t.classList.remove('no');void t.offsetWidth;t.classList.add('no');sfx('no')}};tiles.appendChild(t)});
+  cur=Symbol();play(it.au)}
+ setTimeout(round,400)}
+/* 5. đập chuột */
+function gWhack(L){const my=gid,board=pick3(L),rounds=shuf([...board,board[0]]).slice(0,4);let r=0,lock=false,free=[0,1,2,3,4,5];
+ const sp=setup(L,'Chạm đúng bạn nhé! 🐹',`<div class="score" id="sc">⭐ 0/${rounds.length}</div><div class="hg" id="hg"></div>`);const hg=st.querySelector('#hg'),sc=st.querySelector('#sc');
+ const say=()=>{cur=Symbol();play(rounds[r].au)};sp.onclick=say;
+ const holes=[...Array(6)].map((_,h)=>{const d=document.createElement('div');d.className='hole';d.innerHTML='<div class="mole"></div>';hg.appendChild(d);return d});
+ async function loop(){while(my===gid){await wait(900);if(my!==gid||lock)continue;const h=free[Math.floor(Math.random()*free.length)];free=free.filter(x=>x!==h);const it=Math.random()<.5?rounds[r]:board[Math.floor(Math.random()*3)];const m=holes[h].querySelector('.mole');m.innerHTML=face(it,board.indexOf(it));
+  m.onclick=async()=>{if(lock||my!==gid||!m.classList.contains('up'))return;if(it===rounds[r]){lock=true;m.classList.remove('up');sfx('pop');burst();sc.textContent='⭐ '+(r+1)+'/'+rounds.length;await good();await wait(300);if(my!==gid)return;r++;if(r<rounds.length){lock=false;say()}else endScreen(L,'whack')}else{m.classList.remove('up');sfx('no')}};
+  m.classList.add('up');sfx('boing');await wait(2200);m.classList.remove('up');await wait(350);free.push(h)}}
+ setTimeout(say,400);loop()}
+const GAMES={balloon:gBalloon,gift:gGift,flip:gFlip,build:gBuild,whack:gWhack};
+let last=null,only=null;
+function start(L,g){gid++;cur=Symbol();stopA();last=L.n+g;tt.textContent='Bài '+L.n+' · '+L.title;GAMES[g](L)}
+function next(){const ls=only?D.lessons.filter(l=>l.n===only):D.lessons;let L,g,t=0;do{L=ls[Math.floor(Math.random()*ls.length)];g=Object.keys(GAMES)[Math.floor(Math.random()*5)]}while(last===L.n+g&&t++<20);start(L,g)}
+document.getElementById('nx').onclick=next;
+const ch=document.getElementById('chips');
+function chips(){ch.innerHTML='';[[null,'🎲 Trộn tất cả bài']].concat(D.lessons.map(l=>[l.n,'Bài '+l.n+' '+l.title])).forEach(([n,t])=>{const b=document.createElement('button');b.textContent=t;if(n===only)b.className='on';b.onclick=()=>{only=n;chips();next()};ch.appendChild(b)})}
+chips();next();
+})();
+</script></body></html>

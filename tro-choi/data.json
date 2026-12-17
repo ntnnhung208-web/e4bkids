@@ -1,0 +1,260 @@
+{
+"good": "/be3/bai-02/a/good.mp3",
+"lessons": [
+{
+"n": 1,
+"title": "Hello!",
+"cover": "/be3/bai-01/img/cover.jpg",
+"words": [
+{
+"k": "hello",
+"w": "hello",
+"pic": "/be3/bai-01/img/p_hello.jpg",
+"au": "/be3/bai-01/a/hello3.mp3"
+},
+{
+"k": "hi",
+"w": "hi",
+"pic": "/be3/bai-01/img/p_hi.jpg",
+"au": "/be3/bai-01/a/hi2.mp3"
+},
+{
+"k": "bye",
+"w": "bye-bye",
+"pic": "/be3/bai-01/img/p_bye.jpg",
+"au": "/be3/bai-01/a/bye3.mp3"
+}
+],
+"sents": [
+{
+"t": "I'm Lumi!",
+"au": "/be3/bai-01/a/me_lumi.mp3",
+"pic": "/be3/bai-01/img/p_me_lumi.jpg"
+},
+{
+"t": "I'm Kai!",
+"au": "/be3/bai-01/a/me_kai.mp3",
+"pic": "/be3/bai-01/img/p_me_kai.jpg"
+},
+{
+"t": "What's your name?",
+"au": "/be3/bai-01/a/ask_name.mp3",
+"pic": "/be3/bai-01/img/p_ask.jpg"
+}
+]
+},
+{
+"n": 2,
+"title": "Colors",
+"cover": "/be3/bai-02/img/cover.jpg",
+"words": [
+{
+"k": "w1",
+"w": "red",
+"pic": "/be3/bai-02/img/p_red.jpg",
+"au": "/be3/bai-02/a/w1.mp3"
+},
+{
+"k": "w2",
+"w": "blue",
+"pic": "/be3/bai-02/img/p_blue.jpg",
+"au": "/be3/bai-02/a/w2.mp3"
+},
+{
+"k": "w3",
+"w": "yellow",
+"pic": "/be3/bai-02/img/p_yellow.jpg",
+"au": "/be3/bai-02/a/w3.mp3"
+}
+],
+"sents": [
+{
+"t": "Red balloon!",
+"au": "/be3/bai-02/a/s1.mp3",
+"pic": "/be3/bai-02/img/p_red.jpg"
+},
+{
+"t": "Blue ball!",
+"au": "/be3/bai-02/a/s2.mp3",
+"pic": "/be3/bai-02/img/p_blue.jpg"
+},
+{
+"t": "Yellow duck!",
+"au": "/be3/bai-02/a/s3.mp3",
+"pic": "/be3/bai-02/img/p_yellow.jpg"
+}
+]
+},
+{
+"n": 3,
+"title": "Numbers 1-3",
+"cover": "/be3/bai-03/img/cover.jpg",
+"words": [
+{
+"k": "w1",
+"w": "one",
+"pic": "/be3/bai-03/img/p_one.jpg",
+"au": "/be3/bai-03/a/w1.mp3",
+"num": 1
+},
+{
+"k": "w2",
+"w": "two",
+"pic": "/be3/bai-03/img/p_two.jpg",
+"au": "/be3/bai-03/a/w2.mp3",
+"num": 2
+},
+{
+"k": "w3",
+"w": "three",
+"pic": "/be3/bai-03/img/p_three.jpg",
+"au": "/be3/bai-03/a/w3.mp3",
+"num": 3
+}
+],
+"sents": [
+{
+"t": "One apple!",
+"au": "/be3/bai-03/a/s1.mp3",
+"pic": "/be3/bai-03/img/p_one.jpg"
+},
+{
+"t": "Two ducks!",
+"au": "/be3/bai-03/a/s2.mp3",
+"pic": "/be3/bai-03/img/p_two.jpg"
+},
+{
+"t": "Three fish!",
+"au": "/be3/bai-03/a/s3.mp3",
+"pic": "/be3/bai-03/img/p_three.jpg"
+}
+]
+},
+{
+"n": 4,
+"title": "My body",
+"cover": "/be3/bai-04/img/cover.jpg",
+"words": [
+{
+"k": "w1",
+"w": "head",
+"pic": "/be3/bai-04/img/p_head.jpg",
+"au": "/be3/bai-04/a/w1.mp3"
+},
+{
+"k": "w2",
+"w": "hands",
+"pic": "/be3/bai-04/img/p_hands.jpg",
+"au": "/be3/bai-04/a/w2.mp3"
+},
+{
+"k": "w3",
+"w": "feet",
+"pic": "/be3/bai-04/img/p_feet.jpg",
+"au": "/be3/bai-04/a/w3.mp3"
+}
+],
+"sents": [
+{
+"t": "Touch your head!",
+"au": "/be3/bai-04/a/s1.mp3",
+"pic": "/be3/bai-04/img/p_head.jpg"
+},
+{
+"t": "Clap your hands!",
+"au": "/be3/bai-04/a/s2.mp3",
+"pic": "/be3/bai-04/img/p_hands.jpg"
+},
+{
+"t": "Wiggle your feet!",
+"au": "/be3/bai-04/a/s3.mp3",
+"pic": "/be3/bai-04/img/p_feet.jpg"
+}
+]
+},
+{
+"n": 5,
+"title": "My family",
+"cover": "/be3/bai-05/img/cover.jpg",
+"words": [
+{
+"k": "w1",
+"w": "mommy",
+"pic": "/be3/bai-05/img/p_mom.jpg",
+"au": "/be3/bai-05/a/w1.mp3"
+},
+{
+"k": "w2",
+"w": "daddy",
+"pic": "/be3/bai-05/img/p_dad.jpg",
+"au": "/be3/bai-05/a/w2.mp3"
+},
+{
+"k": "w3",
+"w": "baby",
+"pic": "/be3/bai-05/img/p_baby.jpg",
+"au": "/be3/bai-05/a/w3.mp3"
+}
+],
+"sents": [
+{
+"t": "I love Mommy!",
+"au": "/be3/bai-05/a/s1.mp3",
+"pic": "/be3/bai-05/img/p_mom.jpg"
+},
+{
+"t": "I love Daddy!",
+"au": "/be3/bai-05/a/s2.mp3",
+"pic": "/be3/bai-05/img/p_dad.jpg"
+},
+{
+"t": "I love Baby!",
+"au": "/be3/bai-05/a/s3.mp3",
+"pic": "/be3/bai-05/img/p_baby.jpg"
+}
+]
+},
+{
+"n": 6,
+"title": "Pets",
+"cover": "/be3/bai-06/img/cover.jpg",
+"words": [
+{
+"k": "w1",
+"w": "cat",
+"pic": "/be3/bai-06/img/p_cat.jpg",
+"au": "/be3/bai-06/a/w1.mp3"
+},
+{
+"k": "w2",
+"w": "dog",
+"pic": "/be3/bai-06/img/p_dog.jpg",
+"au": "/be3/bai-06/a/w2.mp3"
+},
+{
+"k": "w3",
+"w": "fish",
+"pic": "/be3/bai-06/img/p_fish.jpg",
+"au": "/be3/bai-06/a/w3.mp3"
+}
+],
+"sents": [
+{
+"t": "I see a cat!",
+"au": "/be3/bai-06/a/s1.mp3",
+"pic": "/be3/bai-06/img/p_cat.jpg"
+},
+{
+"t": "I see a dog!",
+"au": "/be3/bai-06/a/s2.mp3",
+"pic": "/be3/bai-06/img/p_dog.jpg"
+},
+{
+"t": "I see a fish!",
+"au": "/be3/bai-06/a/s3.mp3",
+"pic": "/be3/bai-06/img/p_fish.jpg"
+}
+]
+}
+]
+}

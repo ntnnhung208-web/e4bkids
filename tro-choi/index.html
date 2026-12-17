@@ -140,7 +140,9 @@ function gGift(L){const my=gid,board=pick3(L),order=shuf(board);let r=0,lock=fal
   c.onclick=async()=>{if(lock||my!==gid||c.classList.contains('open')||c.classList.contains('done'))return;cur=Symbol();c.classList.add('open');sfx('flip');
    if(it===order[r]){lock=true;c.classList.add('done');sfx('match');burst();got++;sc.textContent='⭐ '+got+'/3';await wait(300);await good();await wait(500);if(my!==gid)return;g.querySelectorAll('.gb:not(.done)').forEach(x=>x.classList.remove('open'));r++;if(r<3){lock=false;say()}else endScreen(L,'gift')}
    else{lock=true;c.classList.add('no');sfx('no');await wait(1300);c.classList.remove('open','no');lock=false}};g.appendChild(c)});
- setTimeout(say,400)}
+ const ttl=st.querySelector('.ttl'),t0=ttl.innerHTML;lock=true;ttl.innerHTML='Nhìn kỹ nhé! 👀<small>Bài '+L.n+' · '+L.title+'</small>';
+ setTimeout(()=>{if(my!==gid)return;g.querySelectorAll('.gb').forEach(x=>x.classList.add('open'));sfx('flip')},500);
+ setTimeout(()=>{if(my!==gid)return;g.querySelectorAll('.gb').forEach(x=>x.classList.remove('open'));sfx('flip');ttl.innerHTML=t0;lock=false;say()},4600)}
 /* 3. lật thẻ */
 function gFlip(L){const my=gid,board=pick3(L);let first=null,lock=false,got=0;
  setup(L,'Lật thẻ tìm đôi! 🃏',`<div class="score" id="sc">⭐ 0/3</div><div class="fg" id="fg"></div>`);st.querySelector('.spk').style.display='none';const fg=st.querySelector('#fg'),sc=st.querySelector('#sc');
@@ -149,7 +151,10 @@ function gFlip(L){const my=gid,board=pick3(L);let first=null,lock=false,got=0;
    if(!first){first=c;c._it=it;return}
    if(first._it===it){const a=first;first=null;await wait(500);a.classList.add('done');c.classList.add('done');a.classList.remove('open');c.classList.remove('open');got++;sc.textContent='⭐ '+got+'/3';sfx('match');burst();await wait(400);if(my!==gid)return;if(got===3)endScreen(L,'flip');else good()}
    else{lock=true;const a=first;first=null;await wait(1100);a.classList.remove('open');c.classList.remove('open');lock=false}};
-  c._it=it;fg.appendChild(c)})}
+  c._it=it;fg.appendChild(c)});
+ const ttl=st.querySelector('.ttl'),t0=ttl.innerHTML;lock=true;ttl.innerHTML='Nhìn kỹ nhé! 👀<small>Bài '+L.n+' · '+L.title+'</small>';
+ setTimeout(()=>{if(my!==gid)return;fg.querySelectorAll('.fcd').forEach(x=>x.classList.add('open'));sfx('flip')},500);
+ setTimeout(()=>{if(my!==gid)return;fg.querySelectorAll('.fcd').forEach(x=>x.classList.remove('open'));sfx('flip');ttl.innerHTML=t0;lock=false},4100)}
 /* 4. nghe câu, chạm hình (bé chưa biết chữ) */
 function gBuild(L){const my=gid,board=shuf(L.sents).slice(0,3),order=shuf(board);let r=0,lock=false;
  const sp=setup(L,'Nghe và chạm hình! 👂',`<div class="score" id="sc">⭐ 0/${order.length}</div><div class="hr" id="hr"></div><div class="cap" id="cap">&nbsp;</div>`);

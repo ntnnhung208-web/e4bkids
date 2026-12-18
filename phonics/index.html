@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E4B Kids · Phonics học âm</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<script src="/gate/gate.js?v=8"></script>
+<style>
+:root{--ink:#3b2a5a;--soft:#7a6a96;--or:#ff8a1f;--pu:#8a3ffc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,#cfe9ff,#f3e8ff 60%,#fff3d6);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;user-select:none;touch-action:manipulation;padding-bottom:40px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}.top img{width:36px;height:36px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.top h1{margin:0;font-size:22px;flex:1}.top h1 b{color:var(--or)}.top a{font:700 15px 'Baloo 2';color:var(--soft);text-decoration:none;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 3px 0 #e6d9ff}
+.tabs{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}.tabs button{flex:none;font:800 16px 'Baloo 2';border:0;border-radius:16px;padding:8px 14px;cursor:pointer;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);opacity:.72}.tabs button.on{opacity:1;transform:translateY(-2px)}
+.tabs small{display:block;font-weight:600;font-size:12px;opacity:.9;letter-spacing:.5px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.song{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 14px;margin:6px 0 14px;box-shadow:0 4px 0 #e6d9ff}.song b{flex:1}.song button{font:800 16px 'Baloo 2';border:0;border-radius:99px;padding:8px 18px;color:#fff;background:var(--or);box-shadow:0 3px 0 #b85400;cursor:pointer}.song button:disabled{background:#cbbfe3;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.14);aspect-ratio:1;border:0;padding:0;display:block}
+.card img{width:100%;height:100%;object-fit:cover;display:block}.card.on{outline:5px solid var(--or)}.card:active{transform:scale(.98)}
+.card .ph{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:15vw;color:#fff;text-shadow:0 .6vw 0 rgba(0,0,0,.2);position:relative}.card .ph small{position:absolute;bottom:8px;left:0;right:0;font-size:14px;opacity:.9;text-shadow:none}
+.card .lt{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);border-radius:12px;padding:0 10px;font-weight:800;font-size:26px;color:var(--ink)}
+.all{display:block;margin:16px auto 0;font:800 18px 'Baloo 2';border:0;border-radius:99px;padding:10px 26px;color:#fff;background:var(--pu);box-shadow:0 4px 0 #5a1fb8;cursor:pointer}
+@media(min-width:700px){.card .ph{font-size:110px}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.card .ph{font-size:30vw}}
+.hint{text-align:center;color:var(--soft);margin:12px 0 0;font-size:15px}
+</style></head><body>
+<div class="top"><img src="/logo-e4b.png" alt="E4B"><h1>🔤 <b>Phonics</b> · Học âm</h1><a href="../">← Bài giảng</a></div>
+<div class="tabs" id="tabs"></div>
+<div class="wrap"><div class="song" id="song"></div><div class="grid" id="grid"></div><button class="all" id="all">▶ Nghe cả nhóm</button><p class="hint">Chạm vào hình để nghe âm và từ · Ba mẹ đọc cùng con nhé</p></div>
+<script>
+(async()=>{
+const D=await (await fetch('data.json?v='+Date.now())).json();
+const COL=['#ff5fa2','#3d8bff','#3cc48a','#ff8a1f','#8a3ffc','#e8a800','#e0457b'];
+const AU=new Audio(),cache={};let tok=0,gi=0;
+async function src(p){if(!cache[p])cache[p]=await E4B.url(p);return cache[p]}
+function stop(){tok++;try{AU.pause()}catch(e){}}
+async function play(p,my){try{AU.src=await src(p);if(my!==undefined&&my!==tok)return;await new Promise(r=>{AU.onended=r;AU.onerror=r;AU.play().catch(r)})}catch(e){}}
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),song=document.getElementById('song');
+D.forEach((g,i)=>{const b=document.createElement('button');b.style.background=COL[i];b.innerHTML='Nhóm '+g.g+'<small>'+g.sounds.map(s=>s.l.replace(' ','/')).join(' ')+'</small>';b.onclick=()=>{stop();gi=i;draw()};tabs.appendChild(b)});
+function draw(){const g=D[gi];[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===gi));
+ song.innerHTML=g.song?`<span style="font-size:28px">🎵</span><b>Bài hát nhóm ${g.g}</b><button id="sg">▶ Hát</button>`:`<span style="font-size:28px">🎵</span><b>Bài hát nhóm ${g.g}</b><button disabled>Sắp có</button>`;
+ if(g.song)document.getElementById('sg').onclick=()=>{stop();play(`a/song_g${g.g}.mp3`)};
+ grid.innerHTML='';g.sounds.forEach(s=>{const c=document.createElement('button');c.className='card';c.dataset.id=s.id;
+  c.innerHTML=(s.img?`<img src="${s.img}" alt="${s.w}">`:`<div class="ph" style="background:linear-gradient(135deg,${COL[gi]},${COL[(gi+3)%7]})">${s.l}<small>${s.w} · sắp có hình</small></div>`)+`<span class="lt">${s.l}</span>`;
+  c.onclick=async()=>{stop();const my=tok;document.querySelectorAll('.card.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');await play(`a/p_${s.id}.mp3`,my);c.classList.remove('on')};grid.appendChild(c)})}
+document.getElementById('all').onclick=async()=>{stop();const my=tok;for(const s of D[gi].sounds){if(my!==tok)return;const c=grid.querySelector(`[data-id="${s.id}"]`);c.classList.add('on');await play(`a/p_${s.id}.mp3`,my);c.classList.remove('on');await new Promise(r=>setTimeout(r,350))}};
+draw();
+})();
+</script></body></html>

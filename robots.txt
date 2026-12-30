@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /quan-tri/
+Disallow: /c0/
+Disallow: /be3/
+Disallow: /gate/
+
+Sitemap: https://e4bkids.lucinaenglishclass.com/sitemap.xml
